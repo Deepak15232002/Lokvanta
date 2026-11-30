@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | LokVanta</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #263247;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e5e9f0;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1769d2;
+            padding: 0 12px 35px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #596579;
+            padding: 14px 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #eaf2ff;
+            color: #1769d2;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 15px 12px;
+            color: #8993a3;
+            font-size: 12px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 35px 45px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 27px;
+            color: #1c2b42;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #8490a2;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            color: #33445e;
+            border: 1px solid #dce2eb;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: #edf4ff;
+            color: #1769d2;
+        }
+
+        /* INFORMATION BANNER */
+
+        .info-banner {
+            background: #eaf3ff;
+            border: 1px solid #d4e5ff;
+            border-radius: 10px;
+            padding: 16px 19px;
+            margin-bottom: 25px;
+            color: #31577f;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e7ebf1;
+            border-radius: 13px;
+            padding: 30px;
+            max-width: 1050px;
+            box-shadow: 0 5px 20px rgba(31, 50, 80, 0.04);
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 17px;
+            font-weight: 700;
+            color: #263b59;
+        }
+
+        .number {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #eaf2ff;
+            color: #1769d2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #46546a;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #e04b4b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce2eb;
+            border-radius: 8px;
+            outline: none;
+            background: #ffffff;
+            color: #263247;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3984e8;
+            box-shadow: 0 0 0 3px rgba(57, 132, 232, 0.10);
+        }
+
+        .form-group textarea {
+            min-height: 125px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* PRIORITY */
+
+        .priority-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .priority {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #dce2eb;
+            padding: 12px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #536176;
+        }
+
+        .priority input {
+            accent-color: #1769d2;
+        }
+
+        .priority:has(input:checked) {
+            background: #edf4ff;
+            border-color: #3984e8;
+            color: #1769d2;
+        }
+
+        /* EVIDENCE UPLOAD */
+
+        .upload-info {
+            background: #f6f8fc;
+            border: 1px solid #e6ebf2;
+            border-radius: 8px;
+            padding: 13px 15px;
+            color: #65738a;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .upload-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .upload-option {
+            border: 1px dashed #b9c9df;
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 22px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-option:hover {
+            background: #edf4ff;
+            border-color: #3984e8;
+        }
+
+        .upload-icon {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .upload-option h4 {
+            font-size: 13px;
+            color: #354760;
+            margin-bottom: 6px;
+        }
+
+        .upload-option p {
+            font-size: 11px;
+            color: #8792a3;
+        }
+
+        .upload-option input {
+            display: none;
+        }
+
+        /* SELECTED FILES */
+
+        .selected-files {
+            margin-top: 20px;
+        }
+
+        .file-count {
+            font-size: 13px;
+            font-weight: 700;
+            color: #34445c;
+            margin-bottom: 10px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #f5f8fc;
+            border: 1px solid #e5eaf1;
+            padding: 11px 13px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #536176;
+        }
+
+        .file-name {
+            overflow-wrap: anywhere;
+        }
+
+        .remove-file {
+            border: none;
+            background: #ffecec;
+            color: #d13c3c;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .remove-file:hover {
+            background: #ffdada;
+        }
+
+        .file-error {
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* FORM FOOTER */
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid #edf0f4;
+            padding-top: 23px;
+        }
+
+        .cancel-btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border: 1px solid #dce2eb;
+            border-radius: 8px;
+            color: #58667b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: #1769d2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1055b0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px;
+            }
+
+            .upload-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .app-container {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .logo {
+                padding: 0 8px 15px;
+            }
+
+            .menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 14px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-card {
+                padding: 20px 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .priority-options {
+                flex-direction: column;
+            }
+
+            .form-footer {
+                flex-direction: column-reverse;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">LokVanta</div>
+
+        <nav class="menu">
+            <a th:href="@{/lokvanta/home}">🏠 Home</a>
+            <a th:href="@{/lokvanta/reportIssue}" class="active">📝 Report Issue</a>
+            <a th:href="@{/lokvanta/myComplaints}">📋 My Complaints</a>
+            <a th:href="@{/lokvanta/profile}">👤 My Profile</a>
+            <a th:href="@{/lokvanta/logout}">🚪 Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            © 2026 LokVanta<br>
+            Building a better community
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Report an Issue</h1>
+                <p>Help improve your community by reporting a public issue.</p>
+            </div>
+
+            <a th:href="@{/lokvanta/home}" class="back-btn">
+                ← Back to Home
+            </a>
+
+        </div>
+
+
+        <div class="info-banner">
+            <strong>Before submitting:</strong>
+            Provide accurate issue details and location information.
+            You can also upload photos or videos as evidence to help officials
+            understand the problem.
+        </div>
+
+
+        <!-- REPORT ISSUE FORM -->
+
+        <div class="form-card">
+
+            <form th:action="@{/lokvanta/saveComplaint}"
+                  th:object="${issue}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  id="complaintForm">
+
+
+                <!-- SECTION 1: ISSUE DETAILS -->
+
+                <section class="form-section">
+
+                    <h2 class="section-heading">
+                        <span class="number">1</span>
+                        Issue Details
+                    </h2>
+
+					
+					<div class="form-group">
+
+					    <label>
+					        Issue Category <span class="required">*</span>
+					    </label>
+
+					    <select th:field="*{category}" required>
+
+					        <option value="">Select issue category</option>
+
+					        <option value="Roads & Pothole">Roads & Pothole</option>
+
+					        <option value="Garbage & Waste Management">
+					            Garbage & Waste Management
+					        </option>
+
+					        <option value="Water Leakage">Water Leakage</option>
+
+					        <option value="Street Light & Electricity">
+					            Street Light & Electricity
+					        </option>
+
+					        <option value="Public Property Damage">
+					            Public Property Damage
+					        </option>
+
+					        <option value="Drainage & Sewage">
+					            Drainage & Sewage
+					        </option>
+
+					        <option value="Other">Other</option>
+
+					    </select>
+
+					    <span class="error"
+					          th:if="${#fields.hasErrors('category')}"
+					          th:errors="*{category}">
+					    </span>
+
+					</div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Issue Description <span class="required">*</span>
+                        </label>
+
+                        <textarea th:field="*{description}"
+                                  placeholder="Explain the issue clearly. Include important details..."
+                                  maxlength="1000"
+                                  required></textarea>
+
+                        <span class="error"
+                              th:if="${#fields.hasErrors('description')}"
+                              th:errors="*{description}"></span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Priority <span class="required">*</span>
+                        </label>
+
+                        <div class="priority-options">
+
+                            <label class="priority">
+                                <input type="radio"
+                                       th:field="*{priority}"
+                                       value="Low"
+                                       required>
+                                Low
+                            </label>
+
+                            <label class="priority">
+                                <input type="radio"
+                                       th:field="*{priority}"
+                                       value="Medium">
+                                Medium
+                            </label>
+
+                            <label class="priority">
+                                <input type="radio"
+                                       th:field="*{priority}"
+                                       value="High">
+                                High
+                            </label>
+
+            
+
+                        </div>
+
+                        <span class="error"
+                              th:if="${#fields.hasErrors('priority')}"
+                              th:errors="*{priority}"></span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SECTION 2: LOCATION DETAILS -->
+
+                <section class="form-section">
+
+                    <h2 class="section-heading">
+                        <span class="number">2</span>
+                        Location Details
+                    </h2>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Building Number</label>
+                            <input type="text"
+                                   th:field="*{buildingNumber}"
+                                   placeholder="Enter building number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Street Name</label>
+                            <input type="text"
+                                   th:field="*{streetName}"
+                                   placeholder="Enter street name">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>
+                                Locality <span class="required">*</span>
+                            </label>
+                            <input type="text"
+                                   th:field="*{locality}"
+                                   placeholder="Enter locality"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Landmark</label>
+                            <input type="text"
+                                   th:field="*{landmark}"
+                                   placeholder="Enter nearby landmark">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>City <span class="required">*</span></label>
+                            <input type="text"
+                                   th:field="*{city}"
+                                   placeholder="Enter city"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>State <span class="required">*</span></label>
+                            <input type="text"
+                                   th:field="*{state}"
+                                   placeholder="Enter state"
+                                   required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>PIN Code <span class="required">*</span></label>
+                        <input type="text"
+                               th:field="*{pincode}"
+                               placeholder="Enter 6-digit PIN code"
+                               maxlength="6"
+                               pattern="[0-9]{6}"
+                               required>
+                    </div>
+
+                </section>
+
+
+                <!-- SECTION 3: EVIDENCE -->
+
+                <section class="form-section">
+
+                    <h2 class="section-heading">
+                        <span class="number">3</span>
+                        Upload Evidence
+                    </h2>
+
+                    <div class="upload-info">
+                        Upload photos or videos that show the reported issue.
+                        Supported formats: JPG, JPEG, PNG, GIF, MP4 and WEBM.
+                        Maximum size: 50 MB per file.
+                    </div>
+
+
+                    <div class="upload-options">
+
+                        <!-- DEVICE FILE UPLOAD -->
+
+                        <label class="upload-option">
+
+                            <div class="upload-icon">📁</div>
+
+                            <h4>Choose from Device</h4>
+
+                            <p>Select photos or videos</p>
+
+                            <input type="file"
+                                   id="deviceFiles"
+                                   accept="image/jpeg,image/png,image/gif,video/mp4,video/webm"
+                                   multiple>
+
+                        </label>
+
+
+                        <!-- CAMERA PHOTO -->
+
+                        <label class="upload-option">
+
+                            <div class="upload-icon">📷</div>
+
+                            <h4>Take Photo</h4>
+
+                            <p>Capture issue photograph</p>
+
+                            <input type="file"
+                                   id="cameraPhoto"
+                                   accept="image/*"
+                                   capture="environment">
+
+                        </label>
+
+
+                        <!-- CAMERA VIDEO -->
+
+                        <label class="upload-option">
+
+                            <div class="upload-icon">🎥</div>
+
+                            <h4>Record Video</h4>
+
+                            <p>Record issue video</p>
+
+                            <input type="file"
+                                   id="cameraVideo"
+                                   accept="video/*"
+                                   capture="environment">
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- FINAL INPUT SENT TO SPRING BOOT -->
+
+                    <input type="file"
+                           id="evidenceFiles"
+                           name="evidenceFiles"
+                           multiple
+                           hidden>
+
+
+                    <div class="selected-files">
+
+                        <div class="file-count" id="fileCount">
+                            Selected Files (0)
+                        </div>
+
+                        <div id="selectedFiles">
+                            <p style="font-size:12px;color:#8993a3;">
+                                No files selected yet.
+                            </p>
+                        </div>
+
+                        <div class="file-error" id="fileError"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-footer">
+
+                    <a th:href="@{/lokvanta/home}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Complaint →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const deviceFiles = document.getElementById("deviceFiles");
+    const cameraPhoto = document.getElementById("cameraPhoto");
+    const cameraVideo = document.getElementById("cameraVideo");
+
+    const evidenceFiles = document.getElementById("evidenceFiles");
+
+    const selectedFiles = document.getElementById("selectedFiles");
+    const fileCount = document.getElementById("fileCount");
+    const fileError = document.getElementById("fileError");
+
+    const complaintForm = document.getElementById("complaintForm");
+
+    let uploadedFiles = [];
+
+    const MAX_FILE_SIZE = 50 * 1024 * 1024;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "video/mp4",
+        "video/webm"
+    ];
+
+
+    // Add selected files to the uploadedFiles array
+
+    function addFiles(files) {
+
+        fileError.textContent = "";
+
+        for (let file of files) {
+
+            if (!allowedTypes.includes(file.type)) {
+
+                fileError.textContent =
+                    file.name + " is not a supported file type.";
+
+                continue;
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                fileError.textContent =
+                    file.name + " exceeds the 50 MB limit.";
+
+                continue;
+            }
+
+            const alreadyExists = uploadedFiles.some(existingFile =>
+                existingFile.name === file.name &&
+                existingFile.size === file.size &&
+                existingFile.lastModified === file.lastModified
+            );
+
+            if (!alreadyExists) {
+                uploadedFiles.push(file);
+            }
+        }
+
+        updateFileInput();
+        displayFiles();
+    }
+
+
+    // Device file selection
+
+    deviceFiles.addEventListener("change", function () {
+
+        addFiles(this.files);
+
+        this.value = "";
+
+    });
+
+
+    // Camera photo selection
+
+    cameraPhoto.addEventListener("change", function () {
+
+        addFiles(this.files);
+
+        this.value = "";
+
+    });
+
+
+    // Camera video selection
+
+    cameraVideo.addEventListener("change", function () {
+
+        addFiles(this.files);
+
+        this.value = "";
+
+    });
+
+
+    // Send all selected files into the final input
+
+    function updateFileInput() {
+
+        const dataTransfer = new DataTransfer();
+
+        uploadedFiles.forEach(file => {
+            dataTransfer.items.add(file);
+        });
+
+        evidenceFiles.files = dataTransfer.files;
+
+    }
+
+
+    // Display selected files on the page
+
+    function displayFiles() {
+
+        selectedFiles.innerHTML = "";
+
+        fileCount.textContent =
+            "Selected Files (" + uploadedFiles.length + ")";
+
+        if (uploadedFiles.length === 0) {
+
+            selectedFiles.innerHTML =
+                '<p style="font-size:12px;color:#8993a3;">No files selected yet.</p>';
+
+            return;
+        }
+
+
+        uploadedFiles.forEach((file, index) => {
+
+            const fileItem = document.createElement("div");
+
+            fileItem.className = "file-item";
+
+
+            const fileName = document.createElement("span");
+
+            fileName.className = "file-name";
+
+            fileName.textContent =
+                "📎 " + file.name +
+                " (" + (file.size / (1024 * 1024)).toFixed(2) + " MB)";
+
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.className = "remove-file";
+
+            removeButton.textContent = "Remove";
+
+
+            removeButton.addEventListener("click", function () {
+
+                uploadedFiles.splice(index, 1);
+
+                updateFileInput();
+
+                displayFiles();
+
+                fileError.textContent = "";
+
+            });
+
+
+            fileItem.appendChild(fileName);
+
+            fileItem.appendChild(removeButton);
+
+            selectedFiles.appendChild(fileItem);
+
+        });
+
+    }
+
+
+    // Final check before submitting the complaint
+
+    complaintForm.addEventListener("submit", function (event) {
+
+        updateFileInput();
+
+        if (uploadedFiles.some(file =>
+            !allowedTypes.includes(file.type) ||
+            file.size > MAX_FILE_SIZE
+        )) {
+
+            event.preventDefault();
+
+            fileError.textContent =
+                "Please remove unsupported files or files larger than 50 MB.";
+
+            return;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

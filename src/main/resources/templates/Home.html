@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LokVanta | Civic Issue Reporting</title>
+		<link rel="stylesheet" th:href="@{/style.css}">
+
+
+</head>
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Lok<span>Vanta</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a th:href="@{/lokvanta/home}" class="active">
+                Home
+            </a>
+
+            <a th:if="${citizen != null}"
+               th:href="@{/lokvanta/reportIssue}">
+                Report Issue
+            </a>
+
+            <a th:if="${citizen != null}"
+               th:href="@{/lokvanta/myComplaints}">
+                My Complaints
+            </a>
+
+            <a th:if="${contractor != null}"
+               th:href="@{/lokvanta/contractor/complaints}">
+                My Assigned Issues
+            </a>
+
+            <a th:if="${official != null}"
+               th:href="@{/lokvanta/official/complaints}">
+                Official Dashboard
+            </a>
+
+            <a href="#categories">
+                Categories
+            </a>
+
+            <a href="#how-it-works">
+                How It Works
+            </a>
+
+            <th:block th:if="${loggedIn}">
+
+                <a th:href="@{/lokvanta/profile}">
+                    Profile
+                </a>
+
+                <a th:href="@{/lokvanta/logout}" class="nav-button">
+                    Logout
+                </a>
+
+            </th:block>
+
+            <th:block th:unless="${loggedIn}">
+
+                <a th:href="@{/lokvanta/login}">
+                    Login
+                </a>
+
+                <a th:href="@{/lokvanta/register}" class="nav-button">
+                    Register
+                </a>
+
+            </th:block>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                Building Better Communities Together
+            </span>
+
+            <h1>
+                Empowering Civic Engagement
+                <span>For Everyone</span>
+            </h1>
+
+            <p>
+                Report civic problems, track their progress, and help
+                authorities create cleaner, safer, and better communities.
+                Your voice can make a difference.
+            </p>
+
+            <a th:if="${citizen != null}"
+               th:href="@{/lokvanta/reportIssue}"
+               class="hero-button">
+
+                Report an Issue
+
+            </a>
+
+            <a th:unless="${loggedIn}"
+               th:href="@{/lokvanta/register}"
+               class="hero-button">
+
+                Get Started
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- COMPLAINT STATISTICS -->
+
+    <section class="stats-section">
+
+        <div class="section-heading">
+
+            <h2>LokVanta at a Glance</h2>
+
+            <p>
+                Track the progress of civic issues in your community.
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3 th:text="${totalComplaints}">0</h3>
+
+                <p>Total Complaints</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 th:text="${pendingComplaints}">0</h3>
+
+                <p>Pending Issues</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 th:text="${inProgressComplaints}">0</h3>
+
+                <p>In Progress</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 th:text="${resolvedComplaints}">0</h3>
+
+                <p>Resolved Issues</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ALL SEVEN CIVIC ISSUE CATEGORIES -->
+
+    <section class="section civic-gallery" id="categories">
+
+        <div class="section-heading">
+
+            <h2>Civic Issues We Handle</h2>
+
+            <p>
+                Explore the different types of public issues citizens
+                can report through LokVanta.
+            </p>
+
+        </div>
+
+        <div class="photo-grid">
+
+
+            <!-- CATEGORY 1: ROADS & POTHOLE -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/6wfYGvP-lXBUWtZ9hFy1dwAt1a-LOJKDmvnIyZGYga6yJ2kQZ7Q3SOZiRixpNKkdkvGi445CnTbzu1geewDaW_Yk6ocflrS-gXDle5c0lZpAg_xYuROW-RGA-295ySvD9x7o3FQdQU1cxLhpv_AZf9jaubpDHpR8kE8CkgxJWdMuOyORpMNehy1LaKDg8Kjk?purpose=fullsize"
+                    alt="Road construction and repair work"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Roads &amp; Pothole</h3>
+
+                    <p>
+                        Report damaged roads, potholes, broken pavements,
+                        uneven surfaces and road maintenance problems.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 2: GARBAGE & WASTE MANAGEMENT -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/DzzFF4kAeINgL2h86_yzigOmnM5flEzMc4G7ehkT5mR8V5irlQy5hwVd_ZphQxMULnTQLjb8Oi1ybsFfNtZ8P7yQxcYIyklmO_NmyHI8CvLmeXmoNCZ3OiTXUJM35XkbrJ_O4-3lMhmvm9MDFZrJ0kJlZqmOdzRY99a9biwxGGw?purpose=inline"
+                    alt="Waste collection and recycling"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Garbage &amp; Waste Management</h3>
+
+                    <p>
+                        Report overflowing garbage bins, improper waste
+                        disposal, uncollected garbage and dirty public areas.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 3: WATER LEAKAGE -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/n_qGLkPWb9Ca9n12vxzibFiP5iOqeM5wawFPFgJxxN5SlNB5DD_Rt-GvIF9YXrS1pMj-RjsYL1btBk-OERHAeopKbstUwqulfxi0_cFjrsSF2veDCrG-9psEbCZvfS7D67WTdiIa7pvQIfHUWBWW08AIZnlc81sBwnuQUfTrjQ8ccp0uEH5r8ivo9ksmpKMu?purpose=fullsize"
+                    alt="Water supply and pipeline"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Water Leakage</h3>
+
+                    <p>
+                        Report leaking water pipelines, damaged taps,
+                        water wastage and public water supply problems.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 4: STREET LIGHT & ELECTRICITY -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/3_5ZuAcpJ28vYejdur_Pj9nVNHrc-dU-dzQxpK-3GPtg118iqEC8eCtFlclKVUK0lMlV6GR5W5DB9ofxXhnFkHVXFpeoAXRyYUM3OQTHCnHCoPowBufA8zH-J2OAxMhJA67FZ_yQx-_m3PApTat9qrkV3Ju2sBcb67_8aFDzOk4?purpose=inline"
+                    alt="City lights at night"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Street Light &amp; Electricity</h3>
+
+                    <p>
+                        Report non-working street lights, damaged public
+                        electrical equipment and lighting problems.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 5: PUBLIC PROPERTY DAMAGE -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/WfE1taRO9f7aqRDBvGCt8gCG0lt5scSARHATZCS1ZFVOC-WuZgQqjQSJCWMQcIGNXydLPKMhNX2Iid7AOpp8pXBNPiE3vjKWPQLpieE79wzk9XIAhvmgTpVcIsqErGW63NFtvcCXRbgPWEhHehvy4R8qJsx-hykf2dTOXdeLzebiNdiMUzOCeG1BAO4tozDh?purpose=fullsize"
+                    alt="Public buildings and infrastructure"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Public Property Damage</h3>
+
+                    <p>
+                        Report damaged public buildings, broken benches,
+                        damaged bus stops, parks and public facilities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 6: DRAINAGE & SEWAGE -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/VfybijejEDarAEii1RmZYQHQHqy9wLlxEE9HxFYHmm0vTv4jgXyP21m8QMZW62usR1N7PvyCspb9IYMXbfjfoVIT8amvogw7xWQAIg3APcmjkUDlUoVs5pbI9MeJHI_zgLSQbSniaM61nZf2wIq_hJ-_vuPRB0sIMZUFkMbX0fY?purpose=inline"
+                    alt="Water and drainage"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Drainage &amp; Sewage</h3>
+
+                    <p>
+                        Report blocked drains, overflowing sewage,
+                        damaged drainage systems and stagnant water.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CATEGORY 7: OTHER -->
+
+            <div class="photo-card">
+
+                <img
+                    src="https://images.openai.com/static-rsc-4/ZhNbgPPyWJPN6X4PSdf0tVuvt8ybs0n6GwtmRfLyr_n5GafF7k_KtloglC0beQtwqGeCwZTWuq0Hvb9Vhdzu5s_n48urYIe_BoTLd-aYR8lf8BCcMpakhh-1pRopeslJ1E8fzngPnvAEqUSv--yz-DfhIleY9wTEqWQLisObpkDGHUfnYfMbj7eKaPu-m71e?purpose=fullsize"
+                    alt="Green public environment"
+                    loading="lazy">
+
+                <div class="photo-content">
+
+                    <h3>Other</h3>
+
+                    <p>
+                        Report other public issues that do not fit into
+                        the listed categories but need civic attention.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- HOW IT WORKS SECTION -->
+
+    <section class="section how-it-works" id="how-it-works">
+
+        <div class="section-heading">
+
+            <h2>How LokVanta Works</h2>
+
+            <p>
+                A simple process to report and resolve civic problems.
+            </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step-card">
+
+                <div class="step-number">1</div>
+
+                <h3>Report an Issue</h3>
+
+                <p>
+                    Citizens submit complaints with descriptions,
+                    locations, and supporting evidence.
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 2 -->
+
+            <div class="step-card">
+
+                <div class="step-number">2</div>
+
+                <h3>Track Status</h3>
+
+                <p>
+                    Citizens can track their complaint status
+                    and view progress updates.
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 3 -->
+
+            <div class="step-card">
+
+                <div class="step-number">3</div>
+
+                <h3>Authorities Review</h3>
+
+                <p>
+                    Officials review complaints and assign
+                    appropriate contractors to resolve them.
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 4 -->
+
+            <div class="step-card">
+
+                <div class="step-number">4</div>
+
+                <h3>Issue Resolved</h3>
+
+                <p>
+                    Officials verify the completed work and
+                    update the complaint as resolved.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h3>LokVanta</h3>
+
+        <p>
+            Report. Track. Resolve.
+        </p>
+
+        <p>
+            © 2026 LokVanta. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

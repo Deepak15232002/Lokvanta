@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LokVanta - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #0f172a, #134e4a);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #0f766e;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #115e59;
+            transform: translateX(-3px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 5px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab:hover {
+            color: #0f766e;
+        }
+
+        .tab.active {
+            background: #0f766e;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active-form {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .form input:not([type="checkbox"]):focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .form input::placeholder {
+            color: #94a3b8;
+        }
+
+        .password-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: -10px;
+            margin-bottom: 22px;
+        }
+
+        .password-toggle input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0f766e;
+            cursor: pointer;
+        }
+
+        .password-toggle label {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .form button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form button[type="submit"]:hover {
+            background: linear-gradient(135deg, #115e59, #134e4a);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(15, 118, 110, 0.2);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .register-link a {
+            color: #0f766e;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .form > p[style*="color:red"] {
+            background: #fef2f2;
+            color: #b91c1c !important;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 11px 13px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .tab {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <a href="/lokvanta/home" class="back-link">
+        ← Back to Home
+    </a>
+
+    <h1>Login</h1>
+
+    <p class="subtitle">
+        Sign in to access your account
+    </p>
+
+    <!-- Login Tabs -->
+    <div class="tabs">
+
+        <button type="button" class="tab active"
+                onclick="showForm('citizen',this)">
+            Citizen
+        </button>
+
+        <button type="button" class="tab"
+                onclick="showForm('contractor',this)">
+            Contractor
+        </button>
+
+        <button type="button" class="tab"
+                onclick="showForm('official',this)">
+            Official
+        </button>
+
+    </div>
+
+    <!-- Citizen Login -->
+    <form id="citizen"
+          class="form active-form"
+          action="/lokvanta/loginCitizen"
+          method="post">
+
+        <p th:if="${error}"
+           th:text="${error}"
+           style="color:red;">
+        </p>
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <div class="password-toggle">
+
+            <input type="checkbox" id="showPassword">
+
+            <label for="showPassword">
+                Show Password
+            </label>
+
+        </div>
+
+        <button type="submit">
+            Login as Citizen
+        </button>
+
+        <div class="register-link">
+            <p>
+                Don't have an account?
+                <a href="/lokvanta/register">Register</a>
+            </p>
+        </div>
+
+    </form>
+
+    <!-- Contractor Login -->
+    <form id="contractor"
+          class="form"
+          action="/lokvanta/contractor_login"
+          method="post">
+
+        <p th:if="${contractorLoginError}"
+           th:text="${contractorLoginError}"
+           style="color:red;">
+        </p>
+
+        <label>Contractor Email</label>
+
+        <input type="email"
+               name="contractorEmail"
+               placeholder="Enter Email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               id="contractorLoginPassword"
+               name="contractorPassword"
+               placeholder="Enter Password"
+               required>
+
+        <div class="password-toggle">
+
+            <input type="checkbox"
+                   id="showContractorPassword">
+
+            <label for="showContractorPassword">
+                Show Password
+            </label>
+
+        </div>
+
+        <button type="submit">
+            Login as Contractor
+        </button>
+
+        <div class="register-link">
+            <p>
+                Don't have an account?
+                <a href="/lokvanta/register">Register</a>
+            </p>
+        </div>
+
+    </form>
+
+    <!-- Official Login -->
+    <form id="official"
+          class="form"
+          action="/lokvanta/official_login"
+          method="post">
+
+        <p th:if="${officialLoginError}"
+           th:text="${officialLoginError}"
+           style="color:red;">
+        </p>
+
+        <label>Official Email</label>
+
+        <input type="email"
+               name="officialEmail"
+               placeholder="Enter Official Email"
+               required>
+
+        <label>Employee ID</label>
+
+        <input type="text"
+               name="employeeId"
+               placeholder="Enter Employee ID"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               id="officialLoginPassword"
+               name="officialPassword"
+               placeholder="Enter Password"
+               required>
+
+        <div class="password-toggle">
+
+            <input type="checkbox"
+                   id="showOfficialPassword">
+
+            <label for="showOfficialPassword">
+                Show Password
+            </label>
+
+        </div>
+
+        <button type="submit">
+            Login as Official
+        </button>
+
+        <div class="register-link">
+            <p>
+                Don't have an account?
+                <a href="/lokvanta/register">Register</a>
+            </p>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    // Switch between Citizen, Contractor and Official forms
+    function showForm(role, button) {
+
+        let forms = document.querySelectorAll(".form");
+
+        forms.forEach(form => {
+            form.classList.remove("active-form");
+        });
+
+        document.getElementById(role)
+            .classList.add("active-form");
+
+        let tabs = document.querySelectorAll(".tab");
+
+        tabs.forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    }
+
+    // Citizen Show Password
+    document.getElementById("showPassword")
+        .addEventListener("change", function () {
+
+            document.getElementById("password").type =
+                this.checked ? "text" : "password";
+
+        });
+
+    // Contractor Show Password
+    document.getElementById("showContractorPassword")
+        .addEventListener("change", function () {
+
+            document.getElementById("contractorLoginPassword").type =
+                this.checked ? "text" : "password";
+
+        });
+
+    // Official Show Password
+    document.getElementById("showOfficialPassword").addEventListener("change", function () {
+            document.getElementById("officialLoginPassword").type =
+                this.checked ? "text" : "password";
+
+        });
+
+</script>
+
+
+<!-- Thymeleaf Login Error Handling -->
+<script th:inline="javascript">
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const citizenError =/*[[${error != null}]]*/ false;
+
+        const contractorError =/*[[${contractorLoginError != null}]]*/ false;
+
+        const officialError =/*[[${officialLoginError != null}]]*/ false;
+
+        const tabs = document.querySelectorAll(".tab");
+
+        if (contractorError) {
+
+            showForm("contractor", tabs[1]);
+
+        }
+        else if (officialError) {
+
+            showForm("official", tabs[2]);
+
+        }
+        else if (citizenError) {
+
+            showForm("citizen", tabs[0]);
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

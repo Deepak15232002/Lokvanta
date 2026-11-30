@@ -1,0 +1,285 @@
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #134e4a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 15px 30px;
+}
+
+/* ================= LOGIN CARD ================= */
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 38px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= BACK LINK ================= */
+
+.back-link {
+    position: fixed;
+    top: 22px;
+    left: 25px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #5eead4;
+}
+
+/* ================= HEADING ================= */
+
+h1 {
+    text-align: center;
+    margin-top: 10px;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-top: 10px;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+/* ================= ROLE TABS ================= */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    margin-bottom: 28px;
+    background: #f1f5f9;
+    border-radius: 12px;
+}
+
+.tab {
+    flex: 1;
+    padding: 13px 6px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.tab:hover {
+    color: #0f766e;
+}
+
+.tab.active {
+    background: #0f766e;
+    color: #ffffff;
+    border-bottom: none;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+}
+
+/* ================= FORMS ================= */
+
+.form {
+    display: none;
+}
+
+.form.active-form {
+    display: block;
+}
+
+/* ================= LABELS ================= */
+
+.form label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+.form input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.form input:not([type="checkbox"]):hover {
+    border-color: #94a3b8;
+}
+
+.form input:not([type="checkbox"]):focus {
+    background: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* ================= PASSWORD TOGGLE ================= */
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.password-toggle input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: #0f766e;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.password-toggle label {
+    display: inline-block;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ================= LOGIN BUTTON ================= */
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(15, 118, 110, 0.25);
+}
+
+/* ================= REGISTER LINK ================= */
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.register-link p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #0f766e;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ERROR MESSAGE ================= */
+
+/* Styles existing Thymeleaf error paragraphs */
+
+.form > p[style*="color:red"] {
+    padding: 12px 14px;
+    margin: 12px 0;
+    border-radius: 8px;
+    color: #b91c1c !important;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Optional warning message */
+
+.warning-box {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Optional error message */
+
+.error-box {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+    .card {
+        padding: 27px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .tab {
+        font-size: 12px;
+        padding: 12px 4px;
+    }
+
+    .back-link {
+        top: 14px;
+        left: 15px;
+    }
+}

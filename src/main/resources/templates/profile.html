@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - LokVanta</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #0f172a, #134e4a);
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #5eead4;
+        }
+
+        .header-subtitle {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .header-link {
+            text-decoration: none;
+            color: white;
+            padding: 10px 18px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .header-link:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px 40px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            color: #0f172a;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.06);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #0f766e, #134e4a);
+            color: white;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px;
+            background: rgba(255,255,255,0.16);
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+        }
+
+        .profile-header h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .account-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.17);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 7px 17px;
+            border-radius: 25px;
+            color: #ecfeff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-details {
+            padding: 30px;
+        }
+
+        .details-heading {
+            color: #0f766e;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            min-width: 0;
+            transition: 0.2s;
+        }
+
+        .detail-box:hover {
+            border-color: #99f6e4;
+            background: #f0fdfa;
+        }
+
+        .detail-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            display: block;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 30px 30px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 30px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .home-btn {
+            background: #0f766e;
+        }
+
+        .home-btn:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #dc2626;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 600px) {
+            .top-header {
+                padding: 18px 20px;
+            }
+
+            .main-container {
+                margin-top: 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .profile-header {
+                padding: 28px 18px;
+            }
+
+            .profile-header h2 {
+                font-size: 21px;
+            }
+
+            .profile-details {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                padding: 0 20px 25px;
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div>
+            <div class="brand">Lok<span>Vanta</span></div>
+            <div class="header-subtitle">Your Account Information</div>
+        </div>
+
+        <a th:href="@{/lokvanta/home}" class="header-link">
+            ← Home
+        </a>
+
+    </header>
+
+    <main class="main-container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>View your personal and account information.</p>
+        </div>
+
+        <!-- ================= CITIZEN PROFILE ================= -->
+
+        <section class="profile-card"
+                 th:if="${userType == 'citizen'}">
+
+            <div class="profile-header">
+
+                <div class="profile-icon">👤</div>
+
+                <h2 th:text="${citizen.fullName}">
+                    User Name
+                </h2>
+
+                <span class="account-badge">
+                    CITIZEN ACCOUNT
+                </span>
+
+            </div>
+
+            <div class="profile-details">
+
+                <h3 class="details-heading">
+                    Personal Information
+                </h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="detail-label">Citizen ID</span>
+                        <span class="detail-value"
+                              th:text="${citizen.citizenId}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value"
+                              th:text="${citizen.fullName}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value"
+                              th:text="${citizen.email}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Phone Number</span>
+                        <span class="detail-value"
+                              th:text="${citizen.phoneNumber}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Address</span>
+                        <span class="detail-value"
+                              th:text="${citizen.address}"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="btn-group">
+
+                <a th:href="@{/lokvanta/home}"
+                   class="action-btn home-btn">
+                    Home
+                </a>
+
+                <a th:href="@{/lokvanta/logout}"
+                   class="action-btn logout-btn">
+                    Logout
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTRACTOR PROFILE ================= -->
+
+        <section class="profile-card"
+                 th:if="${userType == 'contractor'}">
+
+            <div class="profile-header">
+
+                <div class="profile-icon">👷</div>
+
+                <h2 th:text="${contractor.contractorName}">
+                    Contractor Name
+                </h2>
+
+                <span class="account-badge">
+                    CONTRACTOR ACCOUNT
+                </span>
+
+            </div>
+
+            <div class="profile-details">
+
+                <h3 class="details-heading">
+                    Contractor Information
+                </h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="detail-label">Contractor ID</span>
+                        <span class="detail-value"
+                              th:text="${contractor.contractorId}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Contractor Name</span>
+                        <span class="detail-value"
+                              th:text="${contractor.contractorName}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value"
+                              th:text="${contractor.contractorEmail}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Phone Number</span>
+                        <span class="detail-value"
+                              th:text="${contractor.contractorNumber}"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="btn-group">
+
+                <a th:href="@{/lokvanta/home}"
+                   class="action-btn home-btn">
+                    Home
+                </a>
+
+                <a th:href="@{/lokvanta/logout}"
+                   class="action-btn logout-btn">
+                    Logout
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= OFFICIAL PROFILE ================= -->
+
+        <section class="profile-card"
+                 th:if="${userType == 'official'}">
+
+            <div class="profile-header">
+
+                <div class="profile-icon">🧑‍💼</div>
+
+                <h2 th:text="${official.officialName}">
+                    Official Name
+                </h2>
+
+                <span class="account-badge">
+                    OFFICIAL ACCOUNT
+                </span>
+
+            </div>
+
+            <div class="profile-details">
+
+                <h3 class="details-heading">
+                    Official Information
+                </h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="detail-label">Official ID</span>
+                        <span class="detail-value"
+                              th:text="${official.officialId}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Employee ID</span>
+                        <span class="detail-value"
+                              th:text="${official.employeeId}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Official Name</span>
+                        <span class="detail-value"
+                              th:text="${official.officialName}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Department</span>
+                        <span class="detail-value"
+                              th:text="${official.department}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value"
+                              th:text="${official.officialEmail}"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="btn-group">
+
+                <a th:href="@{/lokvanta/home}"
+                   class="action-btn home-btn">
+                    Home
+                </a>
+
+                <a th:href="@{/lokvanta/logout}"
+                   class="action-btn logout-btn">
+                    Logout
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 LokVanta | Civic Issue Reporting and Management System
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contractor Verification | LokVanta</title>
+
+    <style>
+
+        /* ================= GLOBAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: linear-gradient(120deg, #0f766e, #115e59, #134e4a);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(15, 118, 110, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #ccfbf1;
+            margin-top: 3px;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            color: white;
+            padding: 10px 18px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: white;
+            color: #0f766e;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #0f172a;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .heading-tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 13px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ================= CARDS ================= */
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border: 1px solid #e5eaf1;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.045);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5eaf1;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: #ccfbf1;
+            color: #0f766e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .card-header h2 {
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .card-header p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* ================= COMPLAINT DETAILS ================= */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail {
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #e8edf3;
+            border-radius: 9px;
+            overflow-wrap: anywhere;
+            transition: 0.2s;
+        }
+
+        .detail:hover {
+            border-color: #99f6e4;
+            background: #f0fdfa;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .detail span {
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 20px;
+            font-size: 12px !important;
+            font-weight: 700;
+        }
+
+        /* ================= DESCRIPTION ================= */
+
+        .description {
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e5eaf1;
+            border-left: 4px solid #0f766e;
+            border-radius: 9px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #334155;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            min-height: 65px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* ================= EVIDENCE ================= */
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .evidence-item {
+            padding: 11px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            min-width: 0;
+            transition: 0.25s;
+        }
+
+        .evidence-item:hover {
+            border-color: #5eead4;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(15, 118, 110, 0.08);
+        }
+
+        .evidence-item img,
+        .evidence-item video {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #111827;
+            border-radius: 7px;
+        }
+
+        .evidence-item img {
+            cursor: pointer;
+        }
+
+        .file-name {
+            margin-top: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .no-evidence {
+            padding: 17px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ================= EVIDENCE LABELS ================= */
+
+        .evidence-label {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .citizen-label {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .contractor-label {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        /* ================= VERIFICATION ================= */
+
+        .verification-intro {
+            padding: 16px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 9px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .verification-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .verification-panel {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            background: #ffffff;
+        }
+
+        .verification-panel h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .verification-panel p {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .approve-panel {
+            border-top: 4px solid #16a34a;
+        }
+
+        .approve-panel h3 {
+            color: #15803d;
+        }
+
+        .reject-panel {
+            border-top: 4px solid #dc2626;
+        }
+
+        .reject-panel h3 {
+            color: #dc2626;
+        }
+
+        /* ================= TEXTAREA ================= */
+
+        .remarks-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .remarks {
+            width: 100%;
+            min-height: 125px;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            font-family: inherit;
+            line-height: 1.6;
+            resize: vertical;
+            transition: 0.2s;
+            background: #fbfdff;
+        }
+
+        .remarks:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+            background: white;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .approve {
+            background: #16a34a;
+            width: 100%;
+        }
+
+        .approve:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+        .reject {
+            background: #dc2626;
+            width: 100%;
+        }
+
+        .reject:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        .back {
+            background: #0f766e;
+        }
+
+        .back:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+        }
+
+        /* ================= VERIFICATION RESULT ================= */
+
+        .verification-message {
+            padding: 19px;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 9px;
+            line-height: 1.8;
+            color: #115e59;
+            font-size: 14px;
+        }
+
+        .result-remarks {
+            margin-top: 18px;
+        }
+
+        .result-remarks h3 {
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 768px) {
+
+            .header {
+                padding: 15px 4%;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .brand p {
+                font-size: 10px;
+            }
+
+            .container {
+                width: 95%;
+                margin: 22px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .verification-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .evidence-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .evidence-item img,
+            .evidence-item video {
+                height: 145px;
+            }
+
+        }
+
+        @media(max-width: 450px) {
+
+            .home-btn {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .brand h2 {
+                font-size: 15px;
+            }
+
+            .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .evidence-item img,
+            .evidence-item video {
+                height: 190px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-icon">🏛️</div>
+
+            <div>
+                <h2>LokVanta</h2>
+                <p>Official Administration Portal</p>
+            </div>
+
+        </div>
+
+        <a th:href="@{/lokvanta/official/complaints}"
+           class="home-btn">
+
+            ← Complaints
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <h1>Contractor Completion Verification</h1>
+
+            <p>
+                Review the original citizen complaint and contractor
+                completion evidence before approving or rejecting the work.
+            </p>
+
+            <span class="heading-tag">
+                ⏳ Awaiting Official Verification
+            </span>
+
+        </div>
+
+
+        <!-- ================= 1. COMPLAINT DETAILS ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">📋</div>
+
+                <div>
+                    <h2>Complaint Details</h2>
+                    <p>Original complaint and assignment information</p>
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <strong>Complaint ID</strong>
+                    <span th:text="${complaint.complaintId}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Category</strong>
+                    <span th:text="${complaint.category}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Citizen Email</strong>
+                    <span th:text="${complaint.citizenEmail}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Assigned Contractor</strong>
+                    <span th:text="${completion.contractorEmail}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Complaint Status</strong>
+                    <span th:text="${complaint.status}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Completion Submitted Date</strong>
+                    <span th:text="${completion.submittedDate}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Locality</strong>
+                    <span th:text="${complaint.locality}"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Verification Status</strong>
+                    <span class="status"
+                          th:text="${completion.verificationStatus}">
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= 2. ORIGINAL COMPLAINT ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">📝</div>
+
+                <div>
+                    <h2>Original Complaint Description</h2>
+                    <p>Issue reported by the citizen</p>
+                </div>
+
+            </div>
+
+            <div class="description"
+                 th:text="${complaint.description}">
+            </div>
+
+        </section>
+
+
+        <!-- ================= 3. CITIZEN EVIDENCE ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">📷</div>
+
+                <div>
+                    <h2>Citizen Original Evidence</h2>
+                    <p>Photos and videos submitted with the complaint</p>
+                </div>
+
+            </div>
+
+            <span class="evidence-label citizen-label">
+                CITIZEN UPLOADED FILES
+            </span>
+
+            <p class="section-description">
+                These are the original photos and videos provided by
+                the citizen when reporting the issue.
+            </p>
+
+            <div class="evidence-grid">
+
+                <div class="evidence-item"
+                     th:each="citizenEvidence : ${citizenEvidenceList}">
+
+                    <!-- CITIZEN IMAGE -->
+
+                    <img
+                        th:if="${citizenEvidence.fileType != null
+                                and #strings.startsWith(citizenEvidence.fileType, 'image/')}"
+                        th:src="${citizenEvidence.filePath}"
+                        th:alt="${citizenEvidence.originalFileName}"
+                        loading="lazy">
+
+                    <!-- CITIZEN VIDEO -->
+
+                    <video
+                        th:if="${citizenEvidence.fileType != null
+                                and #strings.startsWith(citizenEvidence.fileType, 'video/')}"
+                        controls
+                        preload="metadata">
+
+                        <source
+                            th:src="${citizenEvidence.filePath}"
+                            th:type="${citizenEvidence.fileType}">
+
+                        Your browser does not support video playback.
+
+                    </video>
+
+                    <p class="file-name"
+                       th:text="${citizenEvidence.originalFileName}">
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="no-evidence"
+               th:if="${#lists.isEmpty(citizenEvidenceList)}">
+
+                No original evidence uploaded by the citizen.
+
+            </p>
+
+        </section>
+
+
+        <!-- ================= 4. CONTRACTOR DESCRIPTION ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">🔧</div>
+
+                <div>
+                    <h2>Contractor Completion Description</h2>
+                    <p>Work details submitted by the contractor</p>
+                </div>
+
+            </div>
+
+            <div class="description"
+                 th:text="${completion.completionDescription}">
+            </div>
+
+        </section>
+
+
+        <!-- ================= 5. CONTRACTOR EVIDENCE ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">📸</div>
+
+                <div>
+                    <h2>Contractor Completion Evidence</h2>
+                    <p>Proof submitted after completing the assigned work</p>
+                </div>
+
+            </div>
+
+            <span class="evidence-label contractor-label">
+                CONTRACTOR UPLOADED FILES
+            </span>
+
+            <p class="section-description">
+                Review these photos and videos to verify whether
+                the contractor has completed the reported work.
+            </p>
+
+            <div class="evidence-grid">
+
+                <div class="evidence-item"
+                     th:each="evidence : ${evidenceList}">
+
+                    <!-- CONTRACTOR IMAGE -->
+
+                    <img
+                        th:if="${evidence.fileType != null
+                                and #strings.startsWith(evidence.fileType, 'image/')}"
+                        th:src="@{/lokvanta/official/evidence/{id}(id=${evidence.evidenceId})}"
+                        th:alt="${evidence.fileName}"
+                        loading="lazy">
+
+                    <!-- CONTRACTOR VIDEO -->
+
+                    <video
+                        th:if="${evidence.fileType != null
+                                and #strings.startsWith(evidence.fileType, 'video/')}"
+                        controls
+                        preload="metadata">
+
+                        <source
+                            th:src="@{/lokvanta/official/evidence/{id}(id=${evidence.evidenceId})}"
+                            th:type="${evidence.fileType}">
+
+                        Your browser does not support video playback.
+
+                    </video>
+
+                    <p class="file-name"
+                       th:text="${evidence.fileName}">
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="no-evidence"
+               th:if="${#lists.isEmpty(evidenceList)}">
+
+                No completion evidence uploaded by the contractor.
+
+            </p>
+
+        </section>
+
+
+        <!-- ================= 6. OFFICIAL VERIFICATION ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div class="card-icon">⚖️</div>
+
+                <div>
+                    <h2>Official Verification</h2>
+                    <p>Final decision on contractor completion</p>
+                </div>
+
+            </div>
+
+
+            <!-- SHOW APPROVAL AND REJECTION ONLY WHEN PENDING -->
+
+            <div th:if="${completion.verificationStatus == 'Awaiting Verification'}">
+
+                <div class="verification-intro">
+
+                    <strong>Important:</strong>
+
+                    Compare the original citizen evidence with the
+                    contractor completion evidence before making
+                    your final decision.
+
+                    Approval will mark the complaint as Resolved.
+                    Rejection should include a clear reason.
+
+                </div>
+
+
+                <div class="verification-grid">
+
+
+                    <!-- ================= APPROVAL PANEL ================= -->
+
+                    <div class="verification-panel approve-panel">
+
+                        <h3>✓ Approve Completion</h3>
+
+                        <p>
+                            If the work has been completed successfully,
+                            approve the contractor submission.
+                        </p>
+
+                        <form id="verificationForm"
+                              method="post"
+                              th:action="@{/lokvanta/official/approve-completion/{id}(id=${completion.completionId})}">
+
+                            <label for="approvalRemarks"
+                                   class="remarks-label">
+
+                                Official Remarks (Optional)
+
+                            </label>
+
+                            <textarea
+                                id="approvalRemarks"
+                                name="remarks"
+                                class="remarks"
+                                maxlength="1000"
+                                placeholder="Enter your approval remarks..."></textarea>
+
+                            <div class="actions">
+
+                                <button type="submit"
+                                        class="button approve"
+                                        onclick="return confirm('Are you sure you want to approve this completion?')">
+
+                                    ✓ Approve Completion
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ================= REJECTION PANEL ================= -->
+
+                    <div class="verification-panel reject-panel">
+
+                        <h3>✕ Reject Completion</h3>
+
+                        <p>
+                            If the work is incomplete or unsatisfactory,
+                            reject the contractor submission with a reason.
+                        </p>
+
+                        <form id="rejectForm"
+                              method="post"
+                              th:action="@{/lokvanta/official/reject-completion/{id}(id=${completion.completionId})}"
+                              onsubmit="return validateRejection()">
+
+                            <label for="rejectionRemarks"
+                                   class="remarks-label">
+
+                                Rejection Reason (Required)
+
+                            </label>
+
+                            <textarea
+                                id="rejectionRemarks"
+                                name="remarks"
+                                class="remarks"
+                                minlength="5"
+                                maxlength="1000"
+                                required
+                                placeholder="Explain why the contractor's work is rejected..."></textarea>
+
+                            <div class="actions">
+
+                                <button type="submit"
+                                        class="button reject">
+
+                                    ✕ Reject Completion
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ALREADY VERIFIED ================= -->
+
+            <div th:unless="${completion.verificationStatus == 'Awaiting Verification'}">
+
+                <div class="verification-message">
+
+                    <strong>Verification Status:</strong>
+
+                    <span th:text="${completion.verificationStatus}"></span>
+
+                </div>
+
+                <div class="result-remarks"
+                     th:if="${completion.officialRemarks != null
+                             and !#strings.isEmpty(completion.officialRemarks)}">
+
+                    <h3>Official Remarks</h3>
+
+                    <div class="description"
+                         th:text="${completion.officialRemarks}">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+
+            <div class="actions">
+
+                <a th:href="@{/lokvanta/official/complaints}"
+                   class="button back">
+
+                    ← Back to Complaints
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026 LokVanta | Civic Issue Management System
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // VALIDATE REJECTION REASON
+
+        function validateRejection() {
+
+            const remarks = document
+                .getElementById("rejectionRemarks")
+                .value.trim();
+
+            if (remarks.length < 5) {
+
+                alert(
+                    "Please enter a rejection reason with at least 5 characters."
+                );
+
+                return false;
+            }
+
+            return confirm(
+                "Are you sure you want to reject this contractor completion?"
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

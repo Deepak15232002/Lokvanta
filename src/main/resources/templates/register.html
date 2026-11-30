@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LokVanta | Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #134e4a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 15px;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 22px;
+            left: 25px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #5eead4;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 540px;
+            background: #fff;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+        }
+
+        .register-card h1 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* ROLE TABS */
+
+        .role-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 6px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 13px 6px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .tab-btn:hover {
+            color: #0f766e;
+        }
+
+        .tab-btn.active {
+            background: #0f766e;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+        }
+
+        /* FORMS */
+
+        .form {
+            display: none;
+        }
+
+        .form.active-form {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            display: block;
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .form-group input:hover,
+        .form-group select:hover,
+        .form-group textarea:hover {
+            border-color: #94a3b8;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background: #fff;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        /* PASSWORD */
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-container input {
+            padding-right: 70px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #0f766e;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            color: #115e59;
+        }
+
+        /* CHECKBOX */
+
+        .agree-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .agree-section input[type="checkbox"] {
+            appearance: auto;
+            -webkit-appearance: checkbox;
+            display: inline-block;
+            flex: 0 0 16px;
+            width: 16px;
+            height: 16px;
+            min-width: 16px;
+            margin: 0;
+            padding: 0;
+            accent-color: #0f766e;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        .agree-section input[type="checkbox"]:focus-visible {
+            outline: 2px solid #0f766e;
+            outline-offset: 3px;
+        }
+
+        .agree-section label {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        /* ERROR MESSAGE */
+
+        .form-error {
+            padding: 12px 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            font-size: 13px;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(15, 118, 110, 0.22);
+        }
+
+        /* LOGIN LINK */
+
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #0f766e;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .register-card {
+                padding: 26px 20px;
+            }
+
+            .tab-btn {
+                font-size: 12px;
+            }
+
+            .back-link {
+                top: 14px;
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a th:href="@{/lokvanta/home}" class="back-link">← Back to Home</a>
+
+    <div class="register-card">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join LokVanta and help improve your community
+        </p>
+
+        <!-- ROLE TABS -->
+
+        <div class="role-tabs">
+
+            <button type="button"
+                    class="tab-btn active"
+                    onclick="showForm('citizen', this)">
+                Citizen
+            </button>
+
+            <button type="button"
+                    class="tab-btn"
+                    onclick="showForm('contractor', this)">
+                Contractor
+            </button>
+
+            <button type="button"
+                    class="tab-btn"
+                    onclick="showForm('official', this)">
+                Official
+            </button>
+
+        </div>
+
+        <!-- ================= CITIZEN FORM ================= -->
+
+        <form id="citizen"
+              class="form active-form"
+              th:action="@{/lokvanta/registerCitizen}"
+              method="post">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       name="fullName"
+                       placeholder="Enter your full name"
+                       minlength="3"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+
+                <input type="tel"
+                       id="phoneNumber"
+                       name="phoneNumber"
+                       placeholder="Enter 10-digit phone number"
+                       pattern="[0-9]{10}"
+                       inputmode="numeric"
+                       maxlength="10"
+                       autocomplete="tel"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+
+                <textarea id="address"
+                          name="address"
+                          placeholder="Enter your address"
+                          autocomplete="street-address"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="citizenPassword">Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="citizenPassword"
+                           name="password"
+                           placeholder="Create password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('citizenPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="citizenConfirmPassword">Confirm Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="citizenConfirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('citizenConfirmPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div th:if="${error != null}"
+                 class="form-error"
+                 th:text="${error}">
+            </div>
+
+            <div class="agree-section">
+
+                <input type="checkbox"
+                       id="citizenAgree"
+                       required>
+
+                <label for="citizenAgree">
+                    I agree to the terms and conditions.
+                </label>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register as Citizen
+            </button>
+
+        </form>
+
+        <!-- ================= CONTRACTOR FORM ================= -->
+
+        <form id="contractor"
+              class="form"
+              th:action="@{/lokvanta/contractor_register}"
+              method="post">
+
+            <div class="form-group">
+                <label for="contractorName">Full Name</label>
+
+                <input type="text"
+                       id="contractorName"
+                       name="contractorName"
+                       placeholder="Enter your full name"
+                       minlength="3"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="contractorEmail">Email Address</label>
+
+                <input type="email"
+                       id="contractorEmail"
+                       name="contractorEmail"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="contractorNumber">Phone Number</label>
+
+                <input type="tel"
+                       id="contractorNumber"
+                       name="contractorNumber"
+                       placeholder="Enter 10-digit phone number"
+                       pattern="[0-9]{10}"
+                       inputmode="numeric"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="serviceCategory">Service Category</label>
+
+                <select id="serviceCategory"
+                        name="serviceCategory"
+                        required>
+
+                    <option value="">Select service category</option>
+
+                    <option value="Roads & Pothole">
+                        Roads & Pothole
+                    </option>
+
+                    <option value="Garbage & Waste Management">
+                        Garbage & Waste Management
+                    </option>
+
+                    <option value="Water Leakage">
+                        Water Leakage
+                    </option>
+
+                    <option value="Street Light & Electricity">
+                        Street Light & Electricity
+                    </option>
+
+                    <option value="Public Property Damage">
+                        Public Property Damage
+                    </option>
+
+                    <option value="Drainage & Sewage">
+                        Drainage & Sewage
+                    </option>
+
+                    <option value="Other">Other</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contractorAddress">Address</label>
+
+                <textarea id="contractorAddress"
+                          name="address"
+                          placeholder="Enter your address"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Experience (Years)</label>
+
+                <input type="number"
+                       id="experience"
+                       name="experience"
+                       min="0"
+                       step="1"
+                       placeholder="Enter years of experience"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="contractorPassword">Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="contractorPassword"
+                           name="contractorPassword"
+                           placeholder="Create password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('contractorPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contractorConfirmPassword">Confirm Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="contractorConfirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('contractorConfirmPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div th:if="${contractorError != null}"
+                 class="form-error"
+                 th:text="${contractorError}">
+            </div>
+
+            <div class="agree-section">
+
+                <input type="checkbox"
+                       id="contractorAgree"
+                       required>
+
+                <label for="contractorAgree">
+                    I agree to the terms and conditions.
+                </label>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register as Contractor
+            </button>
+
+        </form>
+
+        <!-- ================= OFFICIAL FORM ================= -->
+
+        <form id="official"
+              class="form"
+              th:action="@{/lokvanta/official_register}"
+              method="post">
+
+            <div class="form-group">
+                <label for="officialName">Official Name</label>
+
+                <input type="text"
+                       id="officialName"
+                       name="officialName"
+                       placeholder="Enter official name"
+                       minlength="3"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+
+                <select id="department"
+                        name="department"
+                        required>
+
+                    <option value="">Select department</option>
+
+                    <option value="Roads & Pothole">
+                        Roads & Pothole
+                    </option>
+
+                    <option value="Garbage & Waste Management">
+                        Garbage & Waste Management
+                    </option>
+
+                    <option value="Water Leakage">
+                        Water Leakage
+                    </option>
+
+                    <option value="Street Light & Electricity">
+                        Street Light & Electricity
+                    </option>
+
+                    <option value="Public Property Damage">
+                        Public Property Damage
+                    </option>
+
+                    <option value="Drainage & Sewage">
+                        Drainage & Sewage
+                    </option>
+
+                    <option value="Other">Other</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="employeeId">Employee ID</label>
+
+                <input type="text"
+                       id="employeeId"
+                       name="employeeId"
+                       placeholder="Enter employee ID"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="officialEmail">Official Email</label>
+
+                <input type="email"
+                       id="officialEmail"
+                       name="officialEmail"
+                       placeholder="Enter official email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="officialPassword">Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="officialPassword"
+                           name="officialPassword"
+                           placeholder="Create password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('officialPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="officialConfirmPassword">Confirm Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="officialConfirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('officialConfirmPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <div th:if="${officialError != null}"
+                 class="form-error"
+                 th:text="${officialError}">
+            </div>
+
+            <div class="agree-section">
+
+                <input type="checkbox"
+                       id="officialAgree"
+                       required>
+
+                <label for="officialAgree">
+                    I agree to the terms and conditions.
+                </label>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register as Official
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a th:href="@{/lokvanta/login}">Login here</a>
+        </p>
+
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script th:inline="javascript">
+
+        // Switch between Citizen, Contractor and Official forms
+        function showForm(formId, button) {
+
+            document.querySelectorAll(".form").forEach(function(form) {
+                form.classList.remove("active-form");
+            });
+
+            document.querySelectorAll(".tab-btn").forEach(function(tab) {
+                tab.classList.remove("active");
+            });
+
+            document.getElementById(formId).classList.add("active-form");
+
+            button.classList.add("active");
+        }
+
+
+        // Show or hide password
+        function togglePassword(inputId, button) {
+
+            const passwordInput = document.getElementById(inputId);
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+                button.textContent = "Show";
+            }
+        }
+
+
+        // Check password and confirm password before submission
+        document.querySelectorAll(".form").forEach(function(form) {
+
+            form.addEventListener("submit", function(event) {
+
+                const passwordInput = form.querySelector(
+                    'input[name="password"], input[name="contractorPassword"], input[name="officialPassword"]'
+                );
+
+                const confirmPasswordInput = form.querySelector(
+                    'input[name="confirmPassword"]'
+                );
+
+                if (passwordInput && confirmPasswordInput &&
+                    passwordInput.value !== confirmPasswordInput.value) {
+
+                    event.preventDefault();
+
+                    alert("Password and Confirm Password do not match.");
+
+                    confirmPasswordInput.focus();
+                }
+            });
+        });
+
+
+        // Reopen the form that contains a backend validation error
+        const hasCitizenError = /*[[${error != null}]]*/ false;
+
+        const hasContractorError = /*[[${contractorError != null}]]*/ false;
+
+        const hasOfficialError = /*[[${officialError != null}]]*/ false;
+
+
+        if (hasContractorError) {
+
+            showForm(
+                "contractor",
+                document.querySelectorAll(".tab-btn")[1]
+            );
+
+        } else if (hasOfficialError) {
+
+            showForm(
+                "official",
+                document.querySelectorAll(".tab-btn")[2]
+            );
+
+        } else if (hasCitizenError) {
+
+            showForm(
+                "citizen",
+                document.querySelectorAll(".tab-btn")[0]
+            );
+        }
+
+    </script>
+
+</body>
+</html>

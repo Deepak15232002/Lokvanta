@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Official Complaints | LokVanta</title>
+
+    <style>
+        /* ================= GLOBAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: linear-gradient(120deg, #0f766e, #115e59, #134e4a);
+            color: white;
+            padding: 19px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(15, 118, 110, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand p {
+            color: #ccfbf1;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .home-btn {
+            color: white;
+            text-decoration: none;
+            padding: 10px 19px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: white;
+            color: #0f766e;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            width: 94%;
+            max-width: 1700px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            color: #0f172a;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* ================= TABLE CARD ================= */
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5eaf1;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.045);
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .table-heading h3 {
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .table-heading span {
+            background: #ccfbf1;
+            color: #0f766e;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5eaf1;
+            border-radius: 11px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1250px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        thead th {
+            background: #f0fdfa;
+            color: #115e59;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 1px solid #dcefe9;
+        }
+
+        tbody td {
+            padding: 16px 13px;
+            font-size: 13px;
+            color: #475569;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fcfb;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ================= EVIDENCE ================= */
+
+        .evidence-section {
+            min-width: 220px;
+            margin-bottom: 14px;
+        }
+
+        .evidence-heading {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .citizen-heading {
+            color: #2563eb;
+        }
+
+        .contractor-heading {
+            color: #0f766e;
+        }
+
+        .evidence-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            max-width: 270px;
+        }
+
+        .evidence-item {
+            width: 112px;
+            padding: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .evidence-item:hover {
+            border-color: #5eead4;
+            transform: translateY(-2px);
+        }
+
+        .evidence-item img,
+        .evidence-item video {
+            display: block;
+            width: 100%;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .evidence-item img {
+            cursor: pointer;
+        }
+
+        .evidence-item p {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .no-evidence {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* ================= STATUS BADGES ================= */
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pending-label {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .progress-label {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .awaiting-label {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .resolved-label {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .accept-btn,
+        .response-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .accept-btn {
+            color: white;
+            background: #0f766e;
+        }
+
+        .accept-btn:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(15,118,110,0.2);
+        }
+
+        .response-btn {
+            color: white;
+            background: #2563eb;
+        }
+
+        .response-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* ================= ADDRESS ================= */
+
+        .address-details {
+            min-width: 150px;
+        }
+
+        .address-details summary {
+            cursor: pointer;
+            list-style: none;
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 9px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .address-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .address-details summary::after {
+            content: " +";
+        }
+
+        .address-details[open] summary::after {
+            content: " −";
+        }
+
+        .address-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 12px;
+            margin-top: 9px;
+            min-width: 220px;
+        }
+
+        .address-item {
+            margin-bottom: 9px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .address-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .address-item strong {
+            display: block;
+            color: #0f766e;
+            margin-bottom: 2px;
+        }
+
+        .address-item span {
+            color: #475569;
+        }
+
+        /* ================= NOTIFICATIONS ================= */
+
+        .success-message,
+        .error-message {
+            padding: 13px 16px;
+            margin-bottom: 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+
+        /* ================= NO DATA ================= */
+
+        .no-data {
+            text-align: center;
+            padding: 65px 20px;
+            color: #64748b;
+        }
+
+        .no-data-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .no-data h3 {
+            font-size: 19px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .no-data p {
+            font-size: 13px;
+        }
+
+        /* ================= IMAGE VIEWER ================= */
+
+        .image-viewer {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.96);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-viewer.active {
+            display: flex;
+        }
+
+        .viewer-content {
+            width: 85%;
+            height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+        }
+
+        .viewer-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 17px;
+            right: 30px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 42px;
+            cursor: pointer;
+        }
+
+        .viewer-counter {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 14px;
+        }
+
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .viewer-nav:hover {
+            background: #0f766e;
+        }
+
+        .viewer-prev {
+            left: 20px;
+        }
+
+        .viewer-next {
+            right: 20px;
+        }
+
+        .viewer-toolbar {
+            position: absolute;
+            bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .viewer-toolbar button {
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .viewer-toolbar button:hover {
+            background: #99f6e4;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 768px) {
+
+            .header {
+                padding: 15px 4%;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .brand p {
+                font-size: 10px;
+            }
+
+            .container {
+                width: 96%;
+                margin: 20px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 13px;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .viewer-content {
+                width: 95%;
+            }
+
+            .viewer-prev {
+                left: 5px;
+            }
+
+            .viewer-next {
+                right: 5px;
+            }
+
+            .viewer-nav {
+                width: 37px;
+                height: 37px;
+                font-size: 17px;
+            }
+
+            .viewer-close {
+                right: 15px;
+            }
+        }
+
+        @media(max-width: 400px) {
+
+            .home-btn {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .brand-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+
+            .brand h2 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-icon">🏛️</div>
+
+            <div>
+                <h2>LokVanta</h2>
+                <p>Official Administration Portal</p>
+            </div>
+
+        </div>
+
+        <a th:href="@{/lokvanta/home}" class="home-btn">
+            ← Home
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <h1>Complaint Management</h1>
+
+            <p>
+                Review citizen complaints, verify contractor work
+                and manage issue resolution.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <!-- NOTIFICATIONS -->
+
+            <div class="success-message"
+                 th:if="${successMessage}"
+                 th:text="${successMessage}">
+            </div>
+
+            <div class="error-message"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}">
+            </div>
+
+
+            <!-- TABLE HEADING -->
+
+            <div class="table-heading">
+
+                <h3>Department Complaints</h3>
+
+                <span>
+                    Total Complaints:
+                    <span th:text="${#lists.size(complaints)}"></span>
+                </span>
+
+            </div>
+
+
+            <!-- ================= COMPLAINTS TABLE ================= -->
+
+            <div class="table-wrapper"
+                 th:if="${not #lists.isEmpty(complaints)}">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Evidence & Verification</th>
+                            <th>Priority</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr th:each="c : ${complaints}">
+
+                            <!-- COMPLAINT NUMBER -->
+
+                            <td>
+                                <strong th:text="${c.officialComplaintNumber}"></strong>
+                            </td>
+
+
+                            <!-- CATEGORY -->
+
+                            <td th:text="${c.category}"></td>
+
+
+                            <!-- DESCRIPTION -->
+
+                            <td th:text="${c.description}"></td>
+
+
+                            <!-- ================= EVIDENCE ================= -->
+
+                            <td>
+
+                                <!-- CITIZEN EVIDENCE -->
+
+                                <div class="evidence-section">
+
+                                    <strong class="evidence-heading citizen-heading">
+                                        ● Citizen Original Evidence
+                                    </strong>
+
+                                    <div class="evidence-grid">
+
+                                        <div class="evidence-item"
+                                             th:each="e : ${evidenceByComplaint[c.complaintId]}">
+
+                                            <img th:if="${e.fileType != null and #strings.startsWith(e.fileType, 'image/')}"
+                                                 th:src="${e.filePath}"
+                                                 th:alt="${e.originalFileName}"
+                                                 th:title="${e.originalFileName}"
+                                                 class="zoomable-image">
+
+                                            <video th:if="${e.fileType != null and #strings.startsWith(e.fileType, 'video/')}"
+                                                   controls
+                                                   preload="metadata">
+
+                                                <source th:src="${e.filePath}"
+                                                        th:type="${e.fileType}">
+
+                                                Your browser does not support video playback.
+
+                                            </video>
+
+                                            <p th:text="${e.originalFileName}"></p>
+
+                                        </div>
+
+                                        <span class="no-evidence"
+                                              th:if="${#lists.isEmpty(evidenceByComplaint[c.complaintId])}">
+                                            No citizen evidence uploaded
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- CONTRACTOR EVIDENCE -->
+
+                                <div class="evidence-section"
+                                     style="border-top:1px solid #e2e8f0; padding-top:12px;">
+
+                                    <strong class="evidence-heading contractor-heading">
+                                        ● Contractor Completion Evidence
+                                    </strong>
+
+                                    <div class="evidence-grid">
+
+                                        <div class="evidence-item"
+                                             th:each="ce : ${completionEvidenceByComplaint[c.complaintId]}">
+
+                                            <img th:if="${ce.fileType != null and #strings.startsWith(ce.fileType, 'image/')}"
+                                                 th:src="@{/lokvanta/official/evidence/{id}(id=${ce.evidenceId})}"
+                                                 th:alt="${ce.fileName}"
+                                                 th:title="${ce.fileName}"
+                                                 class="zoomable-image">
+
+                                            <video th:if="${ce.fileType != null and #strings.startsWith(ce.fileType, 'video/')}"
+                                                   controls
+                                                   preload="metadata">
+
+                                                <source th:src="@{/lokvanta/official/evidence/{id}(id=${ce.evidenceId})}"
+                                                        th:type="${ce.fileType}">
+
+                                                Your browser does not support video playback.
+
+                                            </video>
+
+                                            <p th:text="${ce.fileName}"></p>
+
+                                        </div>
+
+                                        <span class="no-evidence"
+                                              th:if="${#lists.isEmpty(completionEvidenceByComplaint[c.complaintId])}">
+                                            No contractor completion evidence uploaded
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- PRIORITY -->
+
+                            <td th:text="${c.priority}"></td>
+
+
+                            <!-- ================= ADDRESS ================= -->
+
+                            <td>
+
+                                <details class="address-details">
+
+                                    <summary>View Address</summary>
+
+                                    <div class="address-box">
+
+                                        <div class="address-item">
+                                            <strong>Building Number</strong>
+                                            <span th:text="${c.buildingNumber ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>Street Name</strong>
+                                            <span th:text="${c.streetName ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>Locality</strong>
+                                            <span th:text="${c.locality ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>Landmark</strong>
+                                            <span th:text="${c.landmark ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>City</strong>
+                                            <span th:text="${c.city ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>State</strong>
+                                            <span th:text="${c.state ?: 'Not provided'}"></span>
+                                        </div>
+
+                                        <div class="address-item">
+                                            <strong>PIN Code</strong>
+                                            <span th:text="${c.pincode ?: 'Not provided'}"></span>
+                                        </div>
+
+                                    </div>
+
+                                </details>
+
+                            </td>
+
+
+                            <!-- ================= STATUS ================= -->
+
+                            <td>
+
+                                <span class="status pending-label"
+                                      th:if="${c.status == 'Pending'}">
+                                    Pending
+                                </span>
+
+                                <span class="status progress-label"
+                                      th:if="${c.status == 'In Progress'}">
+                                    In Progress
+                                </span>
+
+                                <span class="status awaiting-label"
+                                      th:if="${c.status == 'Awaiting Verification'}">
+                                    Awaiting Verification
+                                </span>
+
+                                <span class="status resolved-label"
+                                      th:if="${c.status == 'Resolved'}">
+                                    Resolved
+                                </span>
+
+                            </td>
+
+
+                            <!-- COMPLAINT DATE -->
+
+                            <td th:text="${c.complaintDate != null
+                                ? #temporals.format(c.complaintDate, 'dd-MM-yyyy HH:mm')
+                                : 'Not available'}">
+                            </td>
+
+
+                            <!-- ================= ACTIONS ================= -->
+
+                            <td>
+
+                                <!-- ACCEPT COMPLAINT -->
+
+                                <a th:if="${c.status == 'Pending'}"
+                                   th:href="@{/lokvanta/official/accept/{id}(id=${c.complaintId})}"
+                                   class="accept-btn">
+
+                                    Accept
+
+                                </a>
+
+
+                                <!-- IN PROGRESS -->
+
+                                <span th:if="${c.status == 'In Progress'}"
+                                      class="status progress-label">
+
+                                    In Progress
+
+                                </span>
+
+
+                                <!-- CONTRACTOR RESPONSE -->
+
+                                <a th:if="${c.status == 'Awaiting Verification'
+                                    and pendingCompletionIds[c.complaintId] != null}"
+                                   th:href="@{/lokvanta/official/contractor-response/{completionId}(completionId=${pendingCompletionIds[c.complaintId]})}"
+                                   class="response-btn">
+
+                                    Review & Verify
+
+                                </a>
+
+
+                                <!-- WAITING FOR COMPLETION RECORD -->
+
+                                <span th:if="${c.status == 'Awaiting Verification'
+                                    and pendingCompletionIds[c.complaintId] == null}"
+                                      class="status awaiting-label">
+
+                                    Awaiting Verification
+
+                                </span>
+
+
+                                <!-- RESOLVED -->
+
+                                <span th:if="${c.status == 'Resolved'}"
+                                      class="status resolved-label">
+
+                                    Resolved
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ================= NO COMPLAINTS ================= -->
+
+            <div class="no-data"
+                 th:if="${#lists.isEmpty(complaints)}">
+
+                <div class="no-data-icon">📋</div>
+
+                <h3>No Complaints Available</h3>
+
+                <p>
+                    There are currently no complaints available
+                    for your department.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026 LokVanta | Civic Issue Management System
+
+    </footer>
+
+
+    <!-- ================= IMAGE VIEWER ================= -->
+
+    <div class="image-viewer" id="imageViewer">
+
+        <button type="button"
+                id="closeViewer"
+                class="viewer-close">
+            &times;
+        </button>
+
+        <span id="viewerCounter" class="viewer-counter">
+            1 / 1
+        </span>
+
+        <button type="button"
+                id="previousImage"
+                class="viewer-nav viewer-prev">
+            &#10094;
+        </button>
+
+        <div class="viewer-content">
+
+            <img src=""
+                 id="viewerImage"
+                 class="viewer-image"
+                 alt="Complaint evidence">
+
+        </div>
+
+        <button type="button"
+                id="nextImage"
+                class="viewer-nav viewer-next">
+            &#10095;
+        </button>
+
+        <div class="viewer-toolbar">
+
+            <button type="button" id="zoomOut">−</button>
+
+            <button type="button" id="resetZoom">Reset</button>
+
+            <button type="button" id="zoomIn">+</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= IMAGE VIEWER JAVASCRIPT ================= -->
+
+    <script>
+
+        const viewer = document.getElementById("imageViewer");
+
+        const viewerImage = document.getElementById("viewerImage");
+
+        const viewerCounter = document.getElementById("viewerCounter");
+
+        let images = [];
+
+        let imageIndex = 0;
+
+        let zoom = 1;
+
+
+        // OPEN IMAGE
+
+        document.querySelectorAll(".zoomable-image").forEach(img => {
+
+            img.addEventListener("click", () => {
+
+                const row = img.closest("tr");
+
+                images = Array.from(
+                    row.querySelectorAll(".zoomable-image")
+                );
+
+                imageIndex = images.indexOf(img);
+
+                showImage();
+
+                viewer.classList.add("active");
+
+                document.body.style.overflow = "hidden";
+
+            });
+
+        });
+
+
+        // DISPLAY IMAGE
+
+        function showImage() {
+
+            if (!images.length) return;
+
+            viewerImage.src = images[imageIndex].src;
+
+            viewerImage.alt =
+                images[imageIndex].alt || "Complaint evidence";
+
+            viewerCounter.textContent =
+                (imageIndex + 1) + " / " + images.length;
+
+            zoom = 1;
+
+            updateZoom();
+
+        }
+
+
+        // UPDATE ZOOM
+
+        function updateZoom() {
+
+            viewerImage.style.transform =
+                "scale(" + zoom + ")";
+
+        }
+
+
+        // PREVIOUS IMAGE
+
+        document.getElementById("previousImage")
+            .addEventListener("click", () => {
+
+                if (!images.length) return;
+
+                imageIndex =
+                    (imageIndex - 1 + images.length) % images.length;
+
+                showImage();
+
+            });
+
+
+        // NEXT IMAGE
+
+        document.getElementById("nextImage")
+            .addEventListener("click", () => {
+
+                if (!images.length) return;
+
+                imageIndex =
+                    (imageIndex + 1) % images.length;
+
+                showImage();
+
+            });
+
+
+        // ZOOM IN
+
+        document.getElementById("zoomIn")
+            .addEventListener("click", () => {
+
+                zoom = Math.min(zoom + 0.25, 3);
+
+                updateZoom();
+
+            });
+
+
+        // ZOOM OUT
+
+        document.getElementById("zoomOut")
+            .addEventListener("click", () => {
+
+                zoom = Math.max(zoom - 0.25, 0.5);
+
+                updateZoom();
+
+            });
+
+
+        // RESET ZOOM
+
+        document.getElementById("resetZoom")
+            .addEventListener("click", () => {
+
+                zoom = 1;
+
+                updateZoom();
+
+            });
+
+
+        // CLOSE VIEWER
+
+        function closeViewer() {
+
+            viewer.classList.remove("active");
+
+            document.body.style.overflow = "";
+
+            viewerImage.src = "";
+
+            images = [];
+
+        }
+
+
+        document.getElementById("closeViewer")
+            .addEventListener("click", closeViewer);
+
+
+        // CLOSE OUTSIDE IMAGE
+
+        viewer.addEventListener("click", event => {
+
+            if (event.target === viewer) {
+
+                closeViewer();
+
+            }
+
+        });
+
+
+        // KEYBOARD CONTROLS
+
+        document.addEventListener("keydown", event => {
+
+            if (!viewer.classList.contains("active")) return;
+
+            if (event.key === "Escape") {
+
+                closeViewer();
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                document.getElementById("previousImage").click();
+
+            }
+
+            if (event.key === "ArrowRight") {
+
+                document.getElementById("nextImage").click();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

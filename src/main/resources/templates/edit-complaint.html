@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Complaint</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0077cc;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+    color:#333;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+}
+
+.col{
+    flex:1;
+}
+
+.btn-group{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.update-btn{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.update-btn:hover{
+    background:#218838;
+}
+
+.cancel-btn{
+    background:#6c757d;
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:6px;
+}
+
+.cancel-btn:hover{
+    background:#495057;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Edit Complaint</h1>
+
+<form th:action="@{/lokvanta/updateComplaint}"
+      th:object="${issue}"
+      method="post">
+
+    <!-- Hidden Fields -->
+
+    <input type="hidden" th:field="*{complaintId}">
+    <input type="hidden" th:field="*{citizenEmail}">
+    <input type="hidden" th:field="*{status}">
+    <input type="hidden" th:field="*{complaintDate}">
+    <input type="hidden" th:field="*{evidenceFile}">
+
+    <!-- Category -->
+
+    <div class="form-group">
+        <label>Issue Category</label>
+
+        <select th:field="*{category}">
+            <option value="Roads & Pothole">Roads & Pothole</option>
+            <option value="Garbage & Waste Management">
+                Garbage & Waste Management
+            </option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Street Light & Electricity">
+                Street Light & Electricity
+            </option>
+            <option value="Public Property Damage">
+                Public Property Damage
+            </option>
+            <option value="Drainage & Sewage">
+                Drainage & Sewage
+            </option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <!-- Description -->
+
+    <div class="form-group">
+        <label>Description</label>
+
+        <textarea rows="5"
+                  th:field="*{description}">
+        </textarea>
+    </div>
+
+    <!-- Priority -->
+
+    <div class="form-group">
+        <label>Priority</label>
+
+        <select th:field="*{priority}">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+    </div>
+
+    <!-- Address -->
+
+    <div class="form-group">
+        <label>Building Number</label>
+        <input type="text" th:field="*{buildingNumber}">
+    </div>
+
+    <div class="form-group">
+        <label>Street Name</label>
+        <input type="text" th:field="*{streetName}">
+    </div>
+
+    <div class="form-group">
+        <label>Locality</label>
+        <input type="text" th:field="*{locality}">
+    </div>
+
+    <div class="form-group">
+        <label>Landmark</label>
+        <input type="text" th:field="*{landmark}">
+    </div>
+
+    <div class="row">
+
+        <div class="col">
+            <label>City</label>
+            <input type="text" th:field="*{city}">
+        </div>
+
+        <div class="col">
+            <label>State</label>
+            <input type="text" th:field="*{state}">
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="form-group">
+        <label>Pincode</label>
+        <input type="text" th:field="*{pincode}">
+    </div>
+
+    <!-- Official -->
+
+    <div class="form-group">
+        <label>Official Name</label>
+        <input type="text" th:field="*{officialName}">
+    </div>
+
+    <div class="form-group">
+        <label>Official Email</label>
+        <input type="email" th:field="*{officialEmail}">
+    </div>
+
+    <div class="btn-group">
+
+        <a th:href="@{/lokvanta/myComplaints}"
+           class="cancel-btn">
+            Cancel
+        </a>
+
+        <button type="submit"
+                class="update-btn">
+            Update Complaint
+        </button>
+
+    </div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

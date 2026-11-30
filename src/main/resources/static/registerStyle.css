@@ -1,0 +1,348 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(45,212,191,.17), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(20,184,166,.12), transparent 30%),
+        #f1f5f9;
+    color: #1e293b;
+}
+
+/* Back link */
+
+.back-link {
+    width: 100%;
+    max-width: 620px;
+    margin-bottom: 18px;
+}
+
+.back-link a {
+    display: inline-flex;
+    padding: 11px 17px;
+    align-items: center;
+    gap: 8px;
+    color: #0f766e;
+    background: white;
+    border: 1px solid #dbe5e7;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.back-link a:hover {
+    background: #0f766e;
+    color: white;
+    transform: translateX(-3px);
+}
+
+/* Main card */
+
+.register-card {
+    width: 100%;
+    max-width: 620px;
+    padding: 38px 42px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(15,23,42,.09);
+    animation: appear .45s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+
+.register-card h1 {
+    text-align: center;
+    color: #0f172a;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* Role tabs */
+
+.role-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 27px;
+    background: #f1f5f9;
+    border-radius: 11px;
+}
+
+.tab-btn {
+    padding: 13px 7px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.tab-btn:hover {
+    color: #0f766e;
+    background: #e0f2f1;
+}
+
+.tab-btn.active {
+    color: white;
+    background: linear-gradient(135deg, #0f766e, #134e4a);
+    box-shadow: 0 4px 12px rgba(15,118,110,.2);
+}
+
+/* Form switching */
+
+.form {
+    display: none;
+}
+
+.form.active-form {
+    display: block;
+    animation: formFade .3s ease;
+}
+
+@keyframes formFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Labels */
+
+.form label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Inputs */
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="tel"],
+.form input[type="password"],
+.form select,
+.form textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+    transition: .25s;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    background: white;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(20,184,166,.13);
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.form select {
+    cursor: pointer;
+}
+
+.form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* Password toggle */
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.password-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: #0f766e;
+    cursor: pointer;
+}
+
+.password-toggle label {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Terms */
+
+.agree-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 19px;
+    padding: 12px;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 9px;
+}
+
+.agree-section input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #0f766e;
+}
+
+.agree-section label {
+    margin: 0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Error */
+
+.form-error {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Submit */
+
+.form button[type="submit"] {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    color: white;
+    background: linear-gradient(135deg, #0f766e, #134e4a);
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.form button[type="submit"]:hover {
+    background: linear-gradient(135deg, #115e59, #0f172a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(15,118,110,.2);
+}
+
+/* Login */
+
+.login-link {
+    margin-top: 22px;
+    padding-top: 18px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.login-link p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.login-link a {
+    color: #0f766e;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+    body {
+        padding: 22px 13px;
+    }
+
+    .register-card {
+        padding: 27px 19px;
+        border-radius: 15px;
+    }
+
+    .register-card h1 {
+        font-size: 24px;
+    }
+
+    .tab-btn {
+        padding: 12px 4px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 360px) {
+    .register-card {
+        padding: 23px 14px;
+    }
+
+    .tab-btn {
+        font-size: 10px;
+    }
+}

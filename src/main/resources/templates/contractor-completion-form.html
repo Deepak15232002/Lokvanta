@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complete Complaint - Lokvanta</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #174c3c;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667085;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd3dc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .complaint-box {
+            background: #eef5f1;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #feecec;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        /* UPLOAD OPTIONS */
+
+        .upload-heading {
+            margin-top: 25px;
+            margin-bottom: 8px;
+            color: #174c3c;
+        }
+
+        .upload-description {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .upload-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .upload-option {
+            border: 1px solid #d1dbe5;
+            border-radius: 9px;
+            padding: 18px 8px;
+            background: #f8fafc;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-option:hover {
+            background: #eef5f1;
+            border-color: #176b50;
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .upload-option strong {
+            display: block;
+            font-size: 14px;
+            color: #174c3c;
+        }
+
+        .upload-option small {
+            display: block;
+            font-size: 11px;
+            color: #667085;
+            margin-top: 6px;
+        }
+
+        .upload-option input {
+            display: none;
+        }
+
+        /* SELECTED FILES */
+
+        .file-count {
+            margin-top: 20px;
+            color: #176b50;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .preview-item {
+            position: relative;
+            border: 1px solid #dce3eb;
+            border-radius: 8px;
+            padding: 8px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .preview-item img,
+        .preview-item video {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #e5e7eb;
+        }
+
+        .preview-name {
+            font-size: 12px;
+            color: #374151;
+            margin-top: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-size {
+            font-size: 11px;
+            color: #667085;
+            margin-top: 4px;
+        }
+
+        .remove-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 7px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .no-files {
+            color: #667085;
+            font-size: 13px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 7px;
+        }
+
+        /* BUTTONS */
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #176b50;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            background: #10543e;
+        }
+
+        .submit-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 20px;
+            }
+
+            .upload-options {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Complete Complaint</h2>
+
+    <p class="subtitle">
+        Submit your completed work for official verification.
+    </p>
+
+
+    <!-- COMPLAINT ID -->
+
+    <div class="complaint-box">
+
+        <strong>Complaint ID:</strong>
+
+        <span th:text="${complaintId}"></span>
+
+    </div>
+
+
+    <!-- ERROR MESSAGE -->
+
+    <div class="error"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+
+    <!-- COMPLETION FORM -->
+
+    <form id="completionForm"
+          th:action="@{/lokvanta/contractor/submit-completion}"
+          method="post"
+          enctype="multipart/form-data">
+
+
+        <!-- COMPLAINT ID -->
+
+        <input type="hidden"
+               name="complaintId"
+               th:value="${complaintId}">
+
+
+        <!-- COMPLETION DESCRIPTION -->
+
+        <label for="completionDescription">
+            Completion Description
+        </label>
+
+        <textarea
+            id="completionDescription"
+            name="completionDescription"
+            placeholder="Explain the work completed..."
+            maxlength="2000"
+            required></textarea>
+
+        <p class="upload-description">
+            Maximum 2000 characters.
+        </p>
+
+
+        <!-- UPLOAD SECTION -->
+
+        <h3 class="upload-heading">
+            Upload Completion Photos / Videos
+        </h3>
+
+        <p class="upload-description">
+            Select evidence from your device, capture photos using your
+            camera, or record/select videos where supported.
+        </p>
+
+
+        <!-- UPLOAD OPTIONS -->
+
+        <div class="upload-options">
+
+
+            <!-- DEVICE GALLERY -->
+
+            <label class="upload-option">
+
+                <span class="upload-icon">🖼️</span>
+
+                <strong>Device Gallery</strong>
+
+                <small>
+                    Select multiple photos/videos
+                </small>
+
+                <input
+                    type="file"
+                    id="galleryFiles"
+                    accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                    multiple>
+
+            </label>
+
+
+            <!-- CAMERA -->
+
+            <label class="upload-option">
+
+                <span class="upload-icon">📷</span>
+
+                <strong>Camera</strong>
+
+                <small>
+                    Capture a new photo
+                </small>
+
+                <input
+                    type="file"
+                    id="cameraFile"
+                    accept="image/*"
+                    capture="environment">
+
+            </label>
+
+
+            <!-- VIDEO -->
+
+            <label class="upload-option">
+
+                <span class="upload-icon">🎥</span>
+
+                <strong>Video</strong>
+
+                <small>
+                    Record/select a video
+                </small>
+
+                <input
+                    type="file"
+                    id="videoFile"
+                    accept="video/mp4,video/webm"
+                    capture="environment">
+
+            </label>
+
+        </div>
+
+
+        <p class="upload-description">
+            Supported formats: JPG, PNG, WEBP, MP4 and WEBM.
+            Maximum 50 MB per file.
+        </p>
+
+
+        <!-- FINAL COMBINED FILE INPUT -->
+
+        <input
+            type="file"
+            id="evidenceFiles"
+            name="evidenceFiles"
+            multiple
+            hidden>
+
+
+        <!-- FILE COUNT -->
+
+        <div id="fileCount" class="file-count">
+            No files selected.
+        </div>
+
+
+        <!-- FILE PREVIEW -->
+
+        <div id="filePreview" class="preview-container">
+
+            <div class="no-files">
+                Selected photos and videos will appear here.
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button type="submit"
+                id="submitBtn"
+                class="submit-btn">
+
+            Submit Completed Work
+
+        </button>
+
+    </form>
+
+
+    <!-- BACK BUTTON -->
+
+    <button type="button"
+            class="button"
+            onclick="history.back()">
+
+        ← Back
+
+    </button>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // GET HTML ELEMENTS
+
+    const galleryInput =
+        document.getElementById("galleryFiles");
+
+    const cameraInput =
+        document.getElementById("cameraFile");
+
+    const videoInput =
+        document.getElementById("videoFile");
+
+    const evidenceInput =
+        document.getElementById("evidenceFiles");
+
+    const preview =
+        document.getElementById("filePreview");
+
+    const fileCount =
+        document.getElementById("fileCount");
+
+    const form =
+        document.getElementById("completionForm");
+
+    const submitBtn =
+        document.getElementById("submitBtn");
+
+
+    // MAXIMUM FILE SIZE: 50 MB
+
+    const MAX_FILE_SIZE = 50 * 1024 * 1024;
+
+
+    // STORE ALL SELECTED FILES
+
+    let selectedFiles = [];
+
+    let previewUrls = [];
+
+
+    // CHECK SUPPORTED FILE TYPES
+
+    function isSupportedFile(file) {
+
+        const allowedTypes = [
+
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4",
+            "video/webm"
+
+        ];
+
+        return allowedTypes.includes(file.type);
+
+    }
+
+
+    // ADD SELECTED FILES TO COLLECTION
+
+    function addFiles(files) {
+
+        let addedCount = 0;
+
+        for (const file of files) {
+
+
+            // CHECK FILE SIZE
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                alert(
+                    file.name +
+                    " exceeds the maximum 50 MB file size."
+                );
+
+                continue;
+
+            }
+
+
+            // CHECK FILE TYPE
+
+            if (!isSupportedFile(file)) {
+
+                alert(
+                    file.name +
+                    " is not a supported file type."
+                );
+
+                continue;
+
+            }
+
+
+            // PREVENT DUPLICATE FILES
+
+            const duplicate = selectedFiles.some(function(existingFile) {
+
+                return existingFile.name === file.name &&
+                       existingFile.size === file.size &&
+                       existingFile.lastModified === file.lastModified &&
+                       existingFile.type === file.type;
+
+            });
+
+            if (duplicate) {
+                continue;
+            }
+
+
+            // ADD FILE
+
+            selectedFiles.push(file);
+
+            addedCount++;
+
+        }
+
+
+        // UPDATE PREVIEW
+
+        updatePreview();
+
+    }
+
+
+    // DEVICE GALLERY CHANGE
+
+    galleryInput.addEventListener("change", function() {
+
+        addFiles(Array.from(this.files));
+
+        this.value = "";
+
+    });
+
+
+    // CAMERA CHANGE
+
+    cameraInput.addEventListener("change", function() {
+
+        addFiles(Array.from(this.files));
+
+        this.value = "";
+
+    });
+
+
+    // VIDEO CHANGE
+
+    videoInput.addEventListener("change", function() {
+
+        addFiles(Array.from(this.files));
+
+        this.value = "";
+
+    });
+
+
+    // RELEASE OLD PREVIEW URLS
+
+    function clearPreviewUrls() {
+
+        previewUrls.forEach(function(url) {
+
+            URL.revokeObjectURL(url);
+
+        });
+
+        previewUrls = [];
+
+    }
+
+
+    // UPDATE FILE PREVIEW
+
+    function updatePreview() {
+
+        clearPreviewUrls();
+
+        preview.innerHTML = "";
+
+
+        // UPDATE FILE COUNT
+
+        fileCount.textContent =
+            selectedFiles.length + " file(s) selected";
+
+
+        // NO FILES
+
+        if (selectedFiles.length === 0) {
+
+            const message = document.createElement("div");
+
+            message.className = "no-files";
+
+            message.textContent =
+                "Selected photos and videos will appear here.";
+
+            preview.appendChild(message);
+
+            evidenceInput.value = "";
+
+            return;
+
+        }
+
+
+        // CREATE DATA TRANSFER
+
+        // All files from gallery, camera and video inputs
+        // are combined into one upload input.
+
+        const dataTransfer = new DataTransfer();
+
+
+        selectedFiles.forEach(function(file, index) {
+
+            dataTransfer.items.add(file);
+
+
+            // CREATE PREVIEW CARD
+
+            const item = document.createElement("div");
+
+            item.className = "preview-item";
+
+
+            // CREATE TEMPORARY URL
+
+            const objectUrl = URL.createObjectURL(file);
+
+            previewUrls.push(objectUrl);
+
+
+            // IMAGE PREVIEW
+
+            if (file.type.startsWith("image/")) {
+
+                const image = document.createElement("img");
+
+                image.src = objectUrl;
+
+                image.alt = file.name;
+
+                item.appendChild(image);
+
+            }
+
+
+            // VIDEO PREVIEW
+
+            else if (file.type.startsWith("video/")) {
+
+                const video = document.createElement("video");
+
+                video.src = objectUrl;
+
+                video.controls = true;
+
+                video.preload = "metadata";
+
+                item.appendChild(video);
+
+            }
+
+
+            // FILE NAME
+
+            const name = document.createElement("div");
+
+            name.className = "preview-name";
+
+            name.textContent = file.name;
+
+            item.appendChild(name);
+
+
+            // FILE SIZE
+
+            const size = document.createElement("div");
+
+            size.className = "preview-size";
+
+            size.textContent =
+                (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+            item.appendChild(size);
+
+
+            // REMOVE BUTTON
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.className = "remove-btn";
+
+            removeButton.textContent = "Remove";
+
+
+            removeButton.addEventListener("click", function() {
+
+                selectedFiles.splice(index, 1);
+
+                updatePreview();
+
+            });
+
+
+            item.appendChild(removeButton);
+
+            preview.appendChild(item);
+
+        });
+
+
+        // PUT ALL FILES INTO THE FINAL INPUT
+
+        evidenceInput.files = dataTransfer.files;
+
+    }
+
+
+    // FORM SUBMISSION VALIDATION
+
+    form.addEventListener("submit", function(event) {
+
+        if (selectedFiles.length === 0) {
+
+            event.preventDefault();
+
+            alert("Please select at least one photo or video.");
+
+            return;
+
+        }
+
+
+        // CHECK DESCRIPTION
+
+        const description =
+            document.getElementById("completionDescription").value.trim();
+
+        if (description.length === 0) {
+
+            event.preventDefault();
+
+            alert("Please enter the completion description.");
+
+            return;
+
+        }
+
+
+        // CHECK TOTAL FILE SIZE
+
+        const oversizedFile = selectedFiles.find(function(file) {
+
+            return file.size > MAX_FILE_SIZE;
+
+        });
+
+        if (oversizedFile) {
+
+            event.preventDefault();
+
+            alert("Each file must be 50 MB or smaller.");
+
+            return;
+
+        }
+
+
+        // PREVENT MULTIPLE SUBMISSIONS
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent = "Submitting...";
+
+    });
+
+
+    // RELEASE PREVIEW URLS WHEN LEAVING PAGE
+
+    window.addEventListener("beforeunload", function() {
+
+        clearPreviewUrls();
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contractor Complaints</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        /* HEADER */
+        .header {
+            background: #0f766e;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        /* COMPLAINT CARD */
+        .complaint-card {
+            position: relative;
+            background: white;
+            padding: 65px 25px 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .complaint-card h3 {
+            color: #0f766e;
+            margin-bottom: 15px;
+        }
+
+        .complaint-card p {
+            margin: 10px 0;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        /* COMPLETE WORK BUTTON */
+        .complete-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: #0f766e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .complete-btn:hover {
+            background: #115e59;
+        }
+
+        /* STATUS */
+        .status {
+            color: #0f766e;
+            font-weight: bold;
+        }
+
+        .waiting-status {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .resolved-status {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .waiting-message {
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .resolved-message {
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .rejected-message {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* OFFICIAL REJECTION MESSAGE */
+        .rejection-box {
+            background: #fff1f2;
+            border: 1px solid #fca5a5;
+            border-left: 5px solid #dc2626;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .rejection-title {
+            color: #b91c1c;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .rejection-description {
+            color: #7f1d1d;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .rejection-instruction {
+            color: #991b1b;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* EVIDENCE SECTION */
+        .evidence-section {
+            margin-top: 22px;
+        }
+
+        .evidence-section h4 {
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .evidence-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .evidence-image {
+            width: 180px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .evidence-image:hover {
+            transform: scale(1.04);
+        }
+
+        .no-evidence {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* EMPTY COMPLAINTS */
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        /* FULL SCREEN IMAGE VIEWER */
+        .image-viewer {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .image-viewer.active {
+            display: flex;
+        }
+
+        .viewer-image {
+            max-width: 85%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 38px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .viewer-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 25px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .viewer-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .viewer-prev {
+            left: 20px;
+        }
+
+        .viewer-next {
+            right: 20px;
+        }
+
+        .viewer-toolbar {
+            position: absolute;
+            bottom: 25px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .viewer-toolbar button {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .viewer-toolbar button:hover {
+            background: #115e59;
+        }
+
+        .viewer-counter {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 16px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h2 {
+                font-size: 18px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .complaint-card {
+                padding: 60px 18px 20px;
+            }
+
+            .complete-btn {
+                top: 15px;
+                right: 15px;
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .evidence-image {
+                width: 145px;
+                height: 115px;
+            }
+
+            .viewer-image {
+                max-width: 95%;
+                max-height: 75%;
+            }
+
+            .viewer-btn {
+                padding: 10px;
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h2>Contractor Complaints</h2>
+
+        <a th:href="@{/lokvanta/home}">
+            Home
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <h2 style="margin-bottom: 20px;">
+            Assigned Complaints
+        </h2>
+		
+		
+		<!-- SUCCESS MESSAGE -->
+		<div th:if="${param.success}"
+		     id="successMessage"
+		     style="
+		        background: #d1fae5;
+		        color: #065f46;
+		        padding: 15px;
+		        border-radius: 8px;
+		        margin-bottom: 20px;
+		        text-align: center;
+		        font-weight: bold;
+		     ">
+
+		    <span>✓</span>
+		    Completion submitted successfully!
+		    Awaiting official verification.
+
+		</div>
+
+
+        <!-- DISPLAY ASSIGNED COMPLAINTS -->
+        <div th:if="${complaints != null and !#lists.isEmpty(complaints)}">
+
+            <div class="complaint-card"
+                 th:each="complaint : ${complaints}"
+                 th:with="latestCompletion=${latestCompletionByComplaint[complaint.complaintId]}">
+
+                <!-- OFFICIAL REJECTION MESSAGE -->
+                <div class="rejection-box"
+                     th:if="${latestCompletion != null
+                             and latestCompletion.verificationStatus == 'Rejected'}">
+
+                    <div class="rejection-title">
+                        Work Rejected by Official
+                    </div>
+
+                    <p class="rejection-description">
+
+                        <strong>Reason for rejection:</strong>
+
+                        <span th:text="${latestCompletion.officialRemarks}">
+                        </span>
+
+                    </p>
+
+                    <p class="rejection-description"
+                       th:if="${latestCompletion.verifiedDate != null}">
+
+                        <strong>Rejected on:</strong>
+
+                        <span th:text="${#temporals.format(
+                            latestCompletion.verifiedDate,
+                            'dd-MM-yyyy HH:mm')}">
+                        </span>
+
+                    </p>
+
+                    <p class="rejection-instruction">
+                        Please correct the mentioned problems and submit your
+                        completion report again with updated evidence.
+                    </p>
+
+                </div>
+
+
+                <!-- COMPLETE WORK BUTTON -->
+                <a class="complete-btn"
+                   th:if="${complaint.status == 'In Progress'}"
+                   th:href="@{/lokvanta/contractor/complete/{id}(id=${complaint.complaintId})}">
+
+                    Complete Work
+
+                </a>
+
+
+                <!-- WAITING FOR OFFICIAL VERIFICATION -->
+                <span class="waiting-status"
+                      th:if="${complaint.status == 'Awaiting Verification'}">
+
+                    Waiting for Official Verification
+
+                </span>
+
+
+                <!-- RESOLVED STATUS -->
+                <span class="resolved-status"
+                      th:if="${complaint.status == 'Resolved'}">
+
+                    Work Approved - Resolved
+
+                </span>
+
+
+                <!-- COMPLAINT ID -->
+                <h3>
+                    Complaint ID:
+                    <span th:text="${complaint.complaintId}"></span>
+                </h3>
+
+
+                <!-- CATEGORY -->
+                <p>
+                    <strong>Category:</strong>
+                    <span th:text="${complaint.category}"></span>
+                </p>
+
+
+                <!-- DESCRIPTION -->
+                <p>
+                    <strong>Description:</strong>
+                    <span th:text="${complaint.description}"></span>
+                </p>
+
+
+                <!-- PRIORITY -->
+                <p>
+                    <strong>Priority:</strong>
+                    <span th:text="${complaint.priority}"></span>
+                </p>
+
+
+                <!-- LOCATION -->
+                <p>
+                    <strong>Location:</strong>
+                    <span th:text="${complaint.locality}"></span>
+                </p>
+
+
+                <!-- ASSIGNED OFFICIAL -->
+                <p>
+                    <strong>Assigned Official:</strong>
+                    <span th:text="${complaint.officialName}"></span>
+                </p>
+
+
+                <!-- OFFICIAL EMAIL -->
+                <p>
+                    <strong>Official Email:</strong>
+                    <span th:text="${complaint.officialEmail}"></span>
+                </p>
+
+
+                <!-- STATUS -->
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status"
+                          th:text="${complaint.status}">
+                    </span>
+                </p>
+
+
+                <!-- COMPLAINT DATE -->
+                <p>
+                    <strong>Complaint Date:</strong>
+                    <span th:text="${complaint.complaintDate}"></span>
+                </p>
+
+
+                <!-- ORIGINAL COMPLAINT EVIDENCE -->
+                <div class="evidence-section"
+                     th:with="evidenceList=${evidenceByComplaint[complaint.complaintId]}">
+
+                    <h4>
+                        Complaint Evidence:
+                    </h4>
+
+
+                    <!-- DISPLAY ALL IMAGES -->
+                    <div class="evidence-gallery"
+                         th:if="${evidenceList != null and !#lists.isEmpty(evidenceList)}">
+
+                        <img class="evidence-image zoomable-image"
+                             th:each="evidence : ${evidenceList}"
+                             th:src="@{${evidence.filePath}}"
+                             alt="Complaint Evidence">
+
+                    </div>
+
+
+                    <!-- FALLBACK FOR OLD SINGLE-IMAGE COMPLAINTS -->
+                    <div class="evidence-gallery"
+                         th:if="${(evidenceList == null or #lists.isEmpty(evidenceList))
+                                  and complaint.evidenceFile != null
+                                  and !#strings.isEmpty(complaint.evidenceFile)}">
+
+                        <img class="evidence-image zoomable-image"
+                             th:src="@{${complaint.evidenceFile}}"
+                             alt="Complaint Evidence">
+
+                    </div>
+
+
+                    <!-- NO EVIDENCE -->
+                    <p class="no-evidence"
+                       th:if="${(evidenceList == null or #lists.isEmpty(evidenceList))
+                                and (complaint.evidenceFile == null
+                                or #strings.isEmpty(complaint.evidenceFile))}">
+
+                        No complaint images available.
+
+                    </p>
+
+                </div>
+
+
+                <!-- AWAITING VERIFICATION MESSAGE -->
+                <p class="waiting-message"
+                   th:if="${complaint.status == 'Awaiting Verification'}">
+
+                    Your completion has been submitted.
+                    Waiting for official verification.
+
+                </p>
+
+
+                <!-- SUCCESSFULLY RESOLVED -->
+                <p class="resolved-message"
+                   th:if="${complaint.status == 'Resolved'}">
+
+                    Complaint successfully resolved.
+
+                </p>
+
+
+                <!-- WORK IN PROGRESS -->
+                <p class="rejected-message"
+                   th:if="${complaint.status == 'In Progress'
+                           and (latestCompletion == null
+                                or latestCompletion.verificationStatus != 'Rejected')}">
+
+                    Work is in progress.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- NO COMPLAINTS -->
+        <div class="empty"
+             th:if="${complaints == null or #lists.isEmpty(complaints)}">
+
+            <h3>
+                No complaints assigned yet.
+            </h3>
+
+            <p>
+                Assigned complaints will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FULL SCREEN IMAGE VIEWER -->
+    <div class="image-viewer" id="imageViewer">
+
+        <!-- CLOSE BUTTON -->
+        <button class="viewer-close"
+                id="closeViewer"
+                type="button">
+            &times;
+        </button>
+
+
+        <!-- IMAGE COUNTER -->
+        <div class="viewer-counter" id="viewerCounter">
+            1 / 1
+        </div>
+
+
+        <!-- PREVIOUS IMAGE -->
+        <button class="viewer-btn viewer-prev"
+                id="prevImage"
+                type="button">
+            &#10094;
+        </button>
+
+
+        <!-- VIEWER IMAGE -->
+        <img class="viewer-image"
+             id="viewerImage"
+             src=""
+             alt="Full Size Evidence">
+
+
+        <!-- NEXT IMAGE -->
+        <button class="viewer-btn viewer-next"
+                id="nextImage"
+                type="button">
+            &#10095;
+        </button>
+
+
+        <!-- ZOOM CONTROLS -->
+        <div class="viewer-toolbar">
+
+            <button id="zoomOut" type="button">
+                -
+            </button>
+
+            <button id="resetZoom" type="button">
+                Reset
+            </button>
+
+            <button id="zoomIn" type="button">
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Get HTML elements
+
+        const imageViewer =
+            document.getElementById("imageViewer");
+
+        const viewerImage =
+            document.getElementById("viewerImage");
+
+        const viewerCounter =
+            document.getElementById("viewerCounter");
+
+        const closeViewer =
+            document.getElementById("closeViewer");
+
+        const prevImage =
+            document.getElementById("prevImage");
+
+        const nextImage =
+            document.getElementById("nextImage");
+
+        const zoomIn =
+            document.getElementById("zoomIn");
+
+        const zoomOut =
+            document.getElementById("zoomOut");
+
+        const resetZoom =
+            document.getElementById("resetZoom");
+
+
+        // Variables
+
+        let currentImages = [];
+
+        let currentIndex = 0;
+
+        let zoomLevel = 1;
+
+
+        // OPEN IMAGE VIEWER
+
+        document.querySelectorAll(".zoomable-image").forEach(function(image) {
+
+            image.addEventListener("click", function() {
+
+                // Get the complaint card of clicked image
+
+                const complaintCard =
+                    image.closest(".complaint-card");
+
+
+                // Get all images belonging to that complaint
+
+                currentImages = Array.from(
+                    complaintCard.querySelectorAll(".zoomable-image")
+                );
+
+
+                // Find clicked image position
+
+                currentIndex = currentImages.indexOf(image);
+
+
+                // Open viewer
+
+                imageViewer.classList.add("active");
+
+
+                // Display image
+
+                showImage();
+
+            });
+
+        });
+
+
+        // DISPLAY CURRENT IMAGE
+
+        function showImage() {
+
+            if (currentImages.length === 0) {
+                return;
+            }
+
+            viewerImage.src =
+                currentImages[currentIndex].src;
+
+
+            // Reset zoom
+
+            zoomLevel = 1;
+
+            viewerImage.style.transform =
+                "scale(1)";
+
+
+            // Update image counter
+
+            viewerCounter.textContent =
+                (currentIndex + 1) +
+                " / " +
+                currentImages.length;
+
+        }
+
+
+        // PREVIOUS IMAGE
+
+        prevImage.addEventListener("click", function() {
+
+            if (currentImages.length === 0) {
+                return;
+            }
+
+            currentIndex--;
+
+            if (currentIndex < 0) {
+                currentIndex = currentImages.length - 1;
+            }
+
+            showImage();
+
+        });
+
+
+        // NEXT IMAGE
+
+        nextImage.addEventListener("click", function() {
+
+            if (currentImages.length === 0) {
+                return;
+            }
+
+            currentIndex++;
+
+            if (currentIndex >= currentImages.length) {
+                currentIndex = 0;
+            }
+
+            showImage();
+
+        });
+
+
+        // CLOSE IMAGE VIEWER
+
+        function closeImageViewer() {
+
+            imageViewer.classList.remove("active");
+
+            viewerImage.src = "";
+
+            currentImages = [];
+
+            currentIndex = 0;
+
+            zoomLevel = 1;
+
+        }
+
+
+        closeViewer.addEventListener(
+            "click",
+            closeImageViewer
+        );
+
+
+        // CLOSE WHEN CLICKING OUTSIDE IMAGE
+
+        imageViewer.addEventListener("click", function(event) {
+
+            if (event.target === imageViewer) {
+                closeImageViewer();
+            }
+
+        });
+
+
+        // ZOOM IN
+
+        zoomIn.addEventListener("click", function() {
+
+            zoomLevel += 0.2;
+
+            viewerImage.style.transform =
+                "scale(" + zoomLevel + ")";
+
+        });
+
+
+        // ZOOM OUT
+
+        zoomOut.addEventListener("click", function() {
+
+            if (zoomLevel > 0.4) {
+
+                zoomLevel -= 0.2;
+
+                viewerImage.style.transform =
+                    "scale(" + zoomLevel + ")";
+
+            }
+
+        });
+
+
+        // RESET ZOOM
+
+        resetZoom.addEventListener("click", function() {
+
+            zoomLevel = 1;
+
+            viewerImage.style.transform =
+                "scale(1)";
+
+        });
+
+
+        // KEYBOARD CONTROLS
+
+        document.addEventListener("keydown", function(event) {
+
+            if (!imageViewer.classList.contains("active")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                closeImageViewer();
+            }
+
+            if (event.key === "ArrowLeft") {
+                prevImage.click();
+            }
+
+            if (event.key === "ArrowRight") {
+                nextImage.click();
+            }
+
+        });
+
+    </script>
+	
+	<script>
+	    const successMessage =
+	        document.getElementById("successMessage");
+
+	    if (successMessage) {
+	        setTimeout(function () {
+	            successMessage.style.display = "none";
+	        }, 5000);
+	    }
+	</script>
+
+</body>
+</html>

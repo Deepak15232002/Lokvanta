@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#f4f6f9;
+            font-family:Arial, sans-serif;
+        }
+
+        .card{
+            background:#fff;
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+            width:400px;
+        }
+
+        h2{
+            color:green;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:#555;
+            margin-bottom:10px;
+        }
+
+        .countdown{
+            color:#007bff;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>✅ Registration Successful</h2>
+    <p>Your account has been created successfully.</p>
+    <p>Redirecting to Home Page in <span class="countdown">3</span> seconds...</p>
+</div>
+
+<script>
+    let time = 3;
+    const countdown = document.querySelector(".countdown");
+
+    const timer = setInterval(() => {
+        time--;
+        countdown.textContent = time;
+
+        if(time <= 0){
+            clearInterval(timer);
+            window.location.href = "/lokvanta/home";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
